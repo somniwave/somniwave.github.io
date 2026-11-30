@@ -5,189 +5,152 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>솜니웨이브 — AI 수면 분석 &amp; 프리미엄 수면 음악</title>
   <style>
+    /* 브랜드 포인트 색은 앱 SleepTheme.primary / secondary 와 카카오 버튼 색만 쓴다.
+       배경·표면·글자·테두리는 앱 다크 테마의 중립색이다. */
     :root {
-      --bg: #0b0f19;
-      --surface: #131a2a;
-      --surface-light: #1b2438;
-      --primary: #7c5cff;
-      --primary-hover: #6946f5;
-      --text: #f3f5fa;
-      --muted: #9aa5be;
-      --border: rgba(255, 255, 255, 0.08);
-      --kakao: #fee500;
+      --primary: #9D96FF;     /* SleepTheme.primary */
+      --secondary: #FFEAA7;   /* SleepTheme.secondary */
+      --kakao: #FEE500;
       --kakao-text: #191919;
+
+      --bg: #0B0C1E;
+      --surface: #181A3A;
+      --text: #F5F4FF;
+      --muted: #B4B0D9;
+      --border: #4A4870;
+      --on-primary: #0B0C1E;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      overflow-x: hidden;
     }
+    img { max-width: 100%; display: block; }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 24px); }
+
     header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(11, 15, 25, 0.85);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 68px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
-    .nav-links { display: flex; gap: 24px; font-size: 0.95rem; color: var(--muted); align-items: center; }
-    .nav-links a:hover { color: var(--text); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: clamp(1rem, 2.5vw, 1.15rem); white-space: nowrap; }
+    .brand img { height: 32px; width: auto; }
+    .nav-links { display: flex; gap: clamp(12px, 2.5vw, 24px); font-size: 0.95rem; color: var(--muted); align-items: center; }
+    .nav-links a:not(.btn):hover { color: var(--text); }
 
-    .hero { text-align: center; padding: 80px 0 64px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; text-align: center;
+      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 0.95rem;
+      transition: filter 0.2s, background 0.2s;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn-small { padding: 8px 16px; font-size: 0.88rem; }
+    .btn-primary { background: var(--primary); color: var(--on-primary); }
+    .btn-outline { border: 1px solid var(--primary); background: transparent; color: var(--primary); }
+    .btn-outline:hover { background: color-mix(in srgb, var(--primary) 12%, transparent); filter: none; }
+    .btn-kakao { background: var(--kakao); color: var(--kakao-text); }
+
+    .hero { text-align: center; padding: clamp(48px, 9vw, 80px) 0 clamp(40px, 7vw, 64px); }
     .badge {
       display: inline-block; padding: 6px 14px; border-radius: 999px;
-      background: rgba(124, 92, 255, 0.15); color: #b7a6ff;
-      font-size: 0.88rem; font-weight: 600; margin-bottom: 20px;
+      background: color-mix(in srgb, var(--secondary) 14%, transparent); color: var(--secondary);
+      font-size: clamp(0.8rem, 2.2vw, 0.88rem); font-weight: 600; margin-bottom: 20px;
     }
-    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.25; margin-bottom: 18px; }
-    .hero p { max-width: 640px; margin: 0 auto 32px; color: var(--muted); font-size: 1.05rem; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 0.95rem;
-      transition: 0.2s;
-    }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-outline { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
-    .btn-outline:hover { background: var(--surface-light); }
-    .btn-kakao { background: var(--kakao); color: var(--kakao-text); font-weight: 700; }
-    .btn-kakao:hover { background: #fdd835; }
+    .hero h1 { font-size: clamp(1.45rem, 5vw, 3rem); line-height: 1.3; margin-bottom: 18px; }
+    .hero p { max-width: 640px; margin: 0 auto 32px; color: var(--muted); font-size: clamp(0.95rem, 2.4vw, 1.05rem); }
 
-    .stats {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-      max-width: 720px; margin: 0 auto 10px;
-    }
-    .stat-card {
-      background: var(--surface); border: 1px solid var(--border);
-      padding: 18px; border-radius: 14px;
-    }
-    .stat-card strong { display: block; font-size: 1.25rem; color: #b7a6ff; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 720px; margin: 0 auto 10px; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); padding: 18px; border-radius: 14px; }
+    .stat-card strong { display: block; font-size: clamp(1.05rem, 2.6vw, 1.25rem); color: var(--primary); }
     .stat-card span { font-size: 0.9rem; color: var(--muted); }
 
-    section { padding: 72px 0; }
-    .section-head { text-align: center; margin-bottom: 48px; }
-    .section-head .eyebrow { color: #b7a6ff; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-    .section-head h2 { font-size: 1.9rem; margin: 8px 0 12px; }
+    section { padding: clamp(48px, 8vw, 72px) 0; }
+    .section-head { text-align: center; margin-bottom: clamp(32px, 6vw, 48px); }
+    .section-head .eyebrow { color: var(--secondary); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .section-head h2 { font-size: clamp(1.45rem, 4vw, 1.9rem); margin: 8px 0 12px; }
     .section-head p { color: var(--muted); }
 
-    /* Vertical Feature List with Scroll Animation */
-    .feature-vertical-list {
-      display: flex;
-      flex-direction: column;
-      gap: 36px;
-      max-width: 860px;
-      margin: 0 auto;
-    }
+    .feature-vertical-list { display: flex; flex-direction: column; gap: clamp(20px, 4vw, 36px); max-width: 860px; margin: 0 auto; }
     .feature-row {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-      align-items: center;
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: clamp(20px, 4vw, 36px);
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center;
+      opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease;
     }
-    .feature-row.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .feature-row:nth-child(even) {
-      direction: rtl;
-    }
-    .feature-row:nth-child(even) > * {
-      direction: ltr;
-    }
-    .feature-text h3 { font-size: 1.25rem; margin-bottom: 10px; color: var(--text); }
+    .feature-row.visible { opacity: 1; transform: translateY(0); }
+    .feature-row:nth-child(even) .feature-text { order: 2; }
+    .feature-text h3 { font-size: clamp(1.1rem, 2.8vw, 1.25rem); margin-bottom: 10px; color: var(--text); }
     .feature-text p { color: var(--muted); font-size: 0.98rem; line-height: 1.7; }
     .feature-mockup {
-      width: 100%;
-      aspect-ratio: 9/16;
-      max-height: 340px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(124, 92, 255, 0.25);
-      background: var(--surface-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
+      width: 100%; max-width: 240px; margin: 0 auto; aspect-ratio: 9/16;
+      border-radius: 14px; overflow: hidden;
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      background: var(--bg);
+      display: flex; align-items: center; justify-content: center; position: relative;
     }
-    .feature-mockup img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .feature-mockup-placeholder {
-      color: var(--muted);
-      font-size: 0.85rem;
-      text-align: center;
-      padding: 16px;
-    }
+    .feature-mockup img { width: 100%; height: 100%; object-fit: cover; }
+    .feature-mockup-placeholder { color: var(--muted); font-size: 0.85rem; text-align: center; padding: 16px; }
 
     .disclaimer-box {
-      margin-top: 48px; padding: 22px 26px; border-radius: 14px;
-      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
-      font-size: 0.9rem; color: var(--muted); max-width: 860px; margin-left: auto; margin-right: auto;
+      margin: 48px auto 0; padding: clamp(18px, 3vw, 22px) clamp(18px, 3vw, 26px); border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: 0.9rem; color: var(--muted); max-width: 860px;
     }
     .disclaimer-box strong { color: var(--text); display: block; margin-bottom: 6px; }
 
-    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 780px; margin: 0 auto; }
-    .price-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 20px; padding: 32px; display: flex; flex-direction: column;
-    }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; max-width: 780px; margin: 0 auto; }
+    .price-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: clamp(22px, 4vw, 32px); display: flex; flex-direction: column; }
     .price-card.featured { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
     .price-card h3 { font-size: 1.25rem; margin-bottom: 8px; }
-    .price { font-size: 2rem; font-weight: 800; margin: 8px 0 4px; }
+    .price { font-size: clamp(1.6rem, 5vw, 2rem); font-weight: 800; margin: 8px 0 4px; }
     .price span { font-size: 0.95rem; font-weight: 400; color: var(--muted); }
-    .sub-price { color: #b7a6ff; font-size: 0.9rem; margin-bottom: 20px; }
+    .sub-price { color: var(--secondary); font-size: 0.9rem; margin-bottom: 20px; }
     .price-list { list-style: none; margin-bottom: 28px; flex-grow: 1; }
     .price-list li { padding: 8px 0; color: var(--muted); font-size: 0.95rem; border-bottom: 1px solid var(--border); }
     .price-list li:last-child { border-bottom: none; }
+    .price-list li::before { content: "✓ "; color: var(--primary); font-weight: 700; }
     .pricing-note { text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 24px; }
 
-    .faq-list {
-      max-width: 800px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .faq-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px 28px;
-    }
-    .faq-item h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--text); }
-    .faq-item p { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+    .faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: clamp(18px, 3.5vw, 24px) clamp(18px, 3.5vw, 28px); }
+    .faq-item h3 { font-size: clamp(1rem, 2.6vw, 1.1rem); margin-bottom: 8px; color: var(--text); }
+    .faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
 
-    footer {
-      border-top: 1px solid var(--border); padding: 48px 0 60px;
-      color: var(--muted); font-size: 0.88rem;
-    }
+    footer { border-top: 1px solid var(--border); padding: 48px 0 60px; color: var(--muted); font-size: 0.88rem; }
     .footer-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
-    .footer-links { display: flex; gap: 20px; color: var(--text); font-weight: 500; flex-wrap: wrap; }
-    .footer-links a:hover { text-decoration: underline; }
-    .support-info { background: var(--surface); padding: 18px 22px; border-radius: 12px; margin-bottom: 24px; border: 1px solid var(--border); }
+    .footer-links { display: flex; gap: 8px 20px; color: var(--text); font-weight: 500; flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--primary); text-decoration: underline; }
+    .support-info {
+      background: var(--surface); padding: 18px 22px; border-radius: 12px; margin-bottom: 24px; border: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .support-info > div { flex: 1 1 320px; min-width: 0; }
     .support-info p { margin-bottom: 6px; }
+    .support-info .btn-kakao { padding: 10px 20px; font-size: 0.9rem; }
     .biz-info p { margin-bottom: 4px; }
+    .biz-info strong { color: var(--text); font-weight: 600; }
+    .copyright { margin-top: 12px; }
+
     @media (max-width: 768px) {
       .stats { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-      .feature-row { grid-template-columns: 1fr; gap: 24px; direction: ltr !important; }
-      .support-info { flex-direction: column; align-items: flex-start !important; }
+      .nav-links a:not(.btn) { display: none; }
+      .feature-row { grid-template-columns: 1fr; gap: 24px; }
+      .feature-row:nth-child(even) .feature-text { order: 0; }
+      .support-info { flex-direction: column; align-items: stretch; }
+      .support-info > div { flex-basis: auto; }
+      .support-info .btn-kakao { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .feature-row { opacity: 1; transform: none; transition: none; }
     }
   </style>
 </head>
@@ -195,13 +158,14 @@
   <header>
     <div class="container nav">
       <a href="index.html" class="brand">
-        <span>🌙 솜니웨이브</span>
+        <img src="asset/icon/app_logo.webp" alt="솜니웨이브 로고" width="72" height="32" />
+        <span>솜니웨이브</span>
       </a>
       <nav class="nav-links">
         <a href="#features">핵심 기능</a>
         <a href="#pricing">요금제</a>
         <a href="#faq">FAQ</a>
-        <a href="https://play.google.com/store/apps/details?id=com.somniwave.app" target="_blank" rel="noopener" class="btn btn-primary btn-small">Google Play</a>
+        <a href="https://play.google.com/store/apps/details?id=com.soundsleeper.app" target="_blank" rel="noopener" class="btn btn-primary btn-small">Google Play</a>
       </nav>
     </div>
   </header>
@@ -209,9 +173,9 @@
   <main>
     <section class="hero">
       <div class="container">
-        <span class="badge">🌙 AI 수면 분석 · 수면 음악 · 맞춤 리포트</span>
+        <span class="badge">AI 수면 분석 · 수면 음악 · 맞춤 리포트</span>
         <h1>오늘 밤은 솜니웨이브와 함께<br />더 깊이 잠들어요</h1>
-        <p>당신의 수면 패턴을 지능적으로 분석해 드립니다. AI 수면 패턴 분석, 프리미엄 자연음 및 커스텀 사운드 믹스, 주간·월간 수면 개선 리포트까지 — 솜니웨이브 하나로 완벽한 숙면을 경험하세요.</p>
+        <p>스마트폰 하나로 밤사이 수면을 기록하고 분석합니다. AI 수면 패턴 분석, 프리미엄 자연음과 바이노럴 뇌파, 주간·월간 수면 리포트와 맞춤 수면 개선 조언까지 — 솜니웨이브 하나로 편안한 숙면을 경험하세요.</p>
         <div class="stats">
           <div class="stat-card"><strong>AI 분석</strong><span>수면 패턴 자동 측정</span></div>
           <div class="stat-card"><strong>7일 무료체험</strong><span>첫 구독 시 무료 제공</span></div>
@@ -220,7 +184,6 @@
       </div>
     </section>
 
-    <!-- Core Features (Vertical Scroll Animation Layout with Screenshot Placeholders) -->
     <section id="features">
       <div class="container">
         <div class="section-head">
@@ -230,11 +193,10 @@
         </div>
 
         <div class="feature-vertical-list">
-          <!-- Feature 1 -->
           <div class="feature-row">
             <div class="feature-text">
               <h3>1. AI 수면 분석 &amp; 패턴 측정</h3>
-              <p>스마트폰의 마이크(주변 소음 dB) 및 가속도 센서를 활용하여 렘·얕은잠·깊은잠 수면 단계를 지능적으로 측정하고 정확한 수면 점수를 산출합니다.</p>
+              <p>스마트폰의 마이크(주변 소리 크기·호흡 패턴)와 움직임 센서를 활용해 기기 안에서 렘·얕은잠·깊은잠 수면 단계를 측정하고 수면 점수를 산출합니다. 녹음 원본은 저장하거나 전송하지 않습니다.</p>
             </div>
             <div class="feature-mockup">
               <img src="asset/image/screenshot_analysis.webp" alt="AI 수면 분석 스크린샷" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
@@ -242,11 +204,10 @@
             </div>
           </div>
 
-          <!-- Feature 2 -->
           <div class="feature-row">
             <div class="feature-text">
-              <h3>2. 무제한 프리미엄 수면 음악 &amp; 믹스</h3>
-              <p>빗소리, 파도, 피아노, 바이노럴 비트 등 고품질 자연음과 사운드를 취향대로 조합하여 나만의 수면 사운드 믹스를 만들고 숙면을 유도합니다.</p>
+              <h3>2. 프리미엄 수면 음악 &amp; 바이노럴 뇌파</h3>
+              <p>빗소리, 파도, 피아노 등 고품질 자연음과 바이노럴 뇌파 프리셋으로 잠들기 좋은 환경을 만듭니다. 측정 중에는 수면 단계에 맞춰 뇌파를 자동으로 바꿔 주는 적응형 뇌파도 쓸 수 있어요.</p>
             </div>
             <div class="feature-mockup">
               <img src="asset/image/screenshot_music.webp" alt="프리미엄 수면 음악 스크린샷" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
@@ -254,27 +215,25 @@
             </div>
           </div>
 
-          <!-- Feature 3 -->
           <div class="feature-row">
             <div class="feature-text">
-              <h3>3. AI 맞춤 수면 리포트 &amp; 통계</h3>
-              <p>어제와 오늘, 최근 수면 데이터를 비교하고 주간·월간 통계 리포트와 함께 AI 맞춤형 수면 개선 조언과 가이드를 받아보세요.</p>
+              <h3>3. 맞춤 수면 리포트 &amp; 통계</h3>
+              <p>어제와 오늘, 최근 수면 데이터를 비교하고 주간·월간 통계와 6개월 추세를 확인하세요. 밤사이 깬 순간의 원인을 짚어 주고, 내 기록에 맞춘 수면 개선 조언을 드립니다.</p>
             </div>
             <div class="feature-mockup">
-              <img src="asset/image/screenshot_report.webp" alt="AI 맞춤 수면 리포트 스크린샷" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <img src="asset/image/screenshot_report.webp" alt="맞춤 수면 리포트 스크린샷" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
               <div class="feature-mockup-placeholder" style="display:none;">screenshot_report.webp<br>스크린샷 이미지를 넣어주세요</div>
             </div>
           </div>
         </div>
 
         <div class="disclaimer-box">
-          <strong>💡 의료적 면책 조항 (Disclaimer)</strong>
+          <strong>의료적 면책 조항 (Disclaimer)</strong>
           솜니웨이브(SomniWave)가 제공하는 수면 측정 결과, AI 수면 분석 및 맞춤형 리포트는 일반적인 웰니스(Wellness) 정보를 제공하기 위한 것이며, 의료기기로서의 질병 진단·치료·예방 등 의학적 목적의 전문적인 의료 조언을 대신하지 않습니다. 수면 장애나 건강상 이상이 있으신 경우 반드시 전문 의료기관의 진료를 받으시기 바랍니다.
         </div>
       </div>
     </section>
 
-    <!-- Pricing Section -->
     <section id="pricing">
       <div class="container">
         <div class="section-head">
@@ -288,12 +247,12 @@
             <div class="price">7,900원 <span>/ 월 (VAT 포함)</span></div>
             <div class="sub-price">매달 자동 결제 · 첫 7일 무료체험</div>
             <ul class="price-list">
-              <li>✓ 무제한 프리미엄 수면 음악 및 사운드 믹스</li>
-              <li>✓ AI 수면 개선 조언 및 주간·월간 리포트</li>
-              <li>✓ 최근 수면 데이터 비교 및 상세 분석</li>
-              <li>✓ 7일 무료체험 제공, 언제든 해지 가능</li>
+              <li>무제한 프리미엄 수면 음악 및 바이노럴 뇌파</li>
+              <li>맞춤 수면 개선 조언 · 깬 순간 원인 분석</li>
+              <li>월간 요약 및 6개월 수면 추세</li>
+              <li>7일 무료체험 제공, 언제든 해지 가능</li>
             </ul>
-            <a href="https://play.google.com/store/apps/details?id=com.somniwave.app" target="_blank" rel="noopener" class="btn btn-outline">구독 시작하기</a>
+            <a href="https://play.google.com/store/apps/details?id=com.soundsleeper.app" target="_blank" rel="noopener" class="btn btn-outline">구독 시작하기</a>
           </div>
 
           <div class="price-card featured">
@@ -301,23 +260,22 @@
             <div class="price">39,000원 <span>/ 년 (VAT 포함)</span></div>
             <div class="sub-price">월 3,250원 꼴 · 가장 인기 있는 플랜</div>
             <ul class="price-list">
-              <li>✓ 무제한 프리미엄 수면 음악 및 사운드 믹스</li>
-              <li>✓ AI 수면 개선 조언 및 주간·월간 리포트</li>
-              <li>✓ 최근 수면 데이터 비교 및 상세 분석</li>
-              <li>✓ 7일 무료체험 제공, 언제든 해지 가능</li>
+              <li>무제한 프리미엄 수면 음악 및 바이노럴 뇌파</li>
+              <li>맞춤 수면 개선 조언 · 깬 순간 원인 분석</li>
+              <li>월간 요약 및 6개월 수면 추세</li>
+              <li>7일 무료체험 제공, 언제든 해지 가능</li>
             </ul>
-            <a href="https://play.google.com/store/apps/details?id=com.somniwave.app" target="_blank" rel="noopener" class="btn btn-primary">7일 무료체험 시작하기</a>
+            <a href="https://play.google.com/store/apps/details?id=com.soundsleeper.app" target="_blank" rel="noopener" class="btn btn-primary">7일 무료체험 시작하기</a>
           </div>
         </div>
 
         <p class="pricing-note">
-          가격 및 혜택은 Google Play 결제 화면에서 최종 확인되며, 무료체험 종료 24시간 전까지 취소하지 않으면 선택한 플랜으로 자동 갱신됩니다.<br />
+          가격 및 혜택은 Google Play 결제 화면에서 최종 확인됩니다. 무료체험 기간 안에 해지하지 않으면 체험 종료 시 선택한 플랜의 유료 정기결제로 자동 전환됩니다.<br />
           구독은 Google Play 스토어 계정에서 언제든지 관리 및 해지하실 수 있습니다.
         </p>
       </div>
     </section>
 
-    <!-- FAQ Section -->
     <section id="faq">
       <div class="container">
         <div class="section-head">
@@ -328,15 +286,15 @@
         <div class="faq-list">
           <div class="faq-item">
             <h3>Q. 수면 측정 시 스마트폰을 어디에 두어야 하나요?</h3>
-            <p>스마트폰을 머리맡 협탁이나 침대 위(신체에서 30cm~1층 거리)에 마이크와 상단이 위를 향하도록 두고 수면 시작 버튼을 누르시면 됩니다.</p>
+            <p>스마트폰을 머리맡 협탁이나 침대 위(몸에서 30cm~1m 거리)에 마이크와 상단이 위를 향하도록 두고 수면 시작 버튼을 누르시면 됩니다.</p>
           </div>
           <div class="faq-item">
             <h3>Q. 게스트 로그인과 소셜 로그인의 차이가 무엇인가요?</h3>
-            <p>게스트 로그인 시 별도의 회원가입 없이 바로 이용 가능하나 데이터가 기기 내부에만 저장됩니다. 소셜 로그인 시 클라우드 동기화와 구독 복원이 지원됩니다.</p>
+            <p>게스트 로그인 시 별도의 회원가입 없이 바로 이용 가능하나 데이터가 기기 내부에만 저장됩니다. 소셜 로그인 시 수면 기록 백업과 구독 복원이 지원됩니다.</p>
           </div>
           <div class="faq-item">
             <h3>Q. 정기구독은 어떻게 해지하나요?</h3>
-            <p>Google Play 스토어 앱 실행 후 프로필 아이콘 ➔ [결제 및 정기 결제] ➔ [정기 결제] 솜니웨이브 선택 후 구독 취소를 진행하실 수 있습니다.</p>
+            <p>Google Play 스토어 앱 실행 후 프로필 아이콘 → [결제 및 정기 결제] → [정기 결제]에서 솜니웨이브를 선택한 뒤 구독 취소를 진행하실 수 있습니다.</p>
           </div>
         </div>
       </div>
@@ -347,7 +305,8 @@
     <div class="container">
       <div class="footer-top">
         <div class="brand">
-          <span>🌙 솜니웨이브</span>
+          <img src="asset/icon/app_logo.webp" alt="솜니웨이브 로고" width="72" height="32" />
+          <span>솜니웨이브</span>
         </div>
         <div class="footer-links">
           <a href="terms/index.html">이용약관</a>
@@ -356,45 +315,41 @@
         </div>
       </div>
 
-      <div class="support-info" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+      <div class="support-info">
         <div>
           <p>• 서비스 이용 및 결제 문의는 <strong>카카오톡 채널</strong> 또는 공식 이메일(<strong>contact@somniwave-official.com</strong>)로 접수해 주시면 영업일 기준 24시간 이내에 답변드립니다.</p>
           <p>• 원활한 상담 기록 관리와 정확한 처리를 위해 유선(전화) 상담은 운영하지 않습니다.</p>
         </div>
-        <a href="http://pf.kakao.com/_xlHvWX" target="_blank" rel="noopener" class="btn btn-kakao" style="padding: 10px 20px; font-size: 0.9rem;">카카오톡 1:1 문의하기</a>
+        <a href="http://pf.kakao.com/_xlHvWX" target="_blank" rel="noopener" class="btn btn-kakao">카카오톡 1:1 문의하기</a>
       </div>
 
       <div class="biz-info">
         <p><strong>상호명:</strong> 솜니웨이브 | <strong>대표자:</strong> 김민수 | <strong>사업자등록번호:</strong> 194-03-03720</p>
-        <p><strong>통신판매업 신고:</strong> 신고 진행 중 (발급 후 즉시 기재 예정)</p>
-        <p><strong>사업장 주소:</strong> 부산광역시 동래구 명장로 149, 3층 0274호(안락동)</p>
+        <p><strong>통신판매업 신고:</strong> 제 2026-부산동래-0722 호</p>
+        <p><strong>사업장 주소:</strong> 부산광역시 동래구 명장로 149, 3층 U274호(안락동)</p>
         <p><strong>대표전화(사업자 연락처):</strong> 010-2611-3293 (※ 고객 상담은 카카오톡 및 이메일로만 진행)</p>
         <p><strong>공식 이메일:</strong> contact@somniwave-official.com</p>
-        <p style="margin-top: 12px;">© 2026 SomniWave. All rights reserved. | 도메인: somniwave-official.com</p>
+        <p class="copyright">© 2026 SomniWave. All rights reserved.</p>
       </div>
     </div>
   </footer>
 
   <script>
-    // 스크롤 시 핵심 기능 카드 페이드인 애니메이션 (IntersectionObserver)
-    const observerOptions = {
-      root: null,
-      rootMargin: '0px',
-      threshold: 0.15
-    };
-
-    const observer = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, observerOptions);
-
-    document.querySelectorAll('.feature-row').forEach(row => {
-      observer.observe(row);
-    });
+    // 스크롤 시 핵심 기능 카드 페이드인 (IntersectionObserver 미지원 브라우저는 바로 표시)
+    const rows = document.querySelectorAll('.feature-row');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      rows.forEach(row => observer.observe(row));
+    } else {
+      rows.forEach(row => row.classList.add('visible'));
+    }
   </script>
 </body>
 </html>

@@ -6,37 +6,62 @@
     <title>이용약관 — 솜니웨이브 (SomniWave)</title>
     <link rel="canonical" href="https://somniwave-official.com/terms/">
     <style>
+        /* 브랜드 포인트 색은 앱 SleepTheme.primary / secondary 만 쓴다. 나머지는 앱 다크 테마 중립색. */
         :root {
-            --bg: #0B0C1E;
-            --surface: #151736;
             --primary: #9D96FF;
+            --secondary: #FFEAA7;
+            --bg: #0B0C1E;
+            --surface: #181A3A;
             --text: #F5F4FF;
-            --muted: #9aa5be;
-            --border: #3A3860;
+            --muted: #B4B0D9;
+            --border: #4A4870;
         }
+        * { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+            font-size: clamp(0.94rem, 2.4vw, 1rem);
             line-height: 1.8;
             color: var(--muted);
             max-width: 860px;
             margin: 0 auto;
-            padding: 40px 24px 100px;
+            padding: clamp(24px, 6vw, 40px) clamp(16px, 4vw, 24px) 100px;
             word-break: keep-all;
+            overflow-wrap: anywhere;
             background: var(--bg);
         }
-        header { margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
-        .back-link { color: var(--primary); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .back-link { color: var(--primary); text-decoration: none; font-weight: 500; font-size: 0.95rem; white-space: nowrap; }
         .back-link:hover { text-decoration: underline; }
-        h1 { font-size: 1.8rem; color: var(--text); margin: 0 0 10px; }
-        h2 { margin-top: 44px; border-bottom: 1px solid var(--border); padding-bottom: 8px; font-size: 1.25rem; color: var(--primary); font-weight: 600; }
-        .meta { color: var(--muted); font-size: 0.95rem; }
+        h1 { font-size: clamp(1.5rem, 5vw, 1.8rem); color: var(--text); margin: 0 0 10px; }
+        h2 { margin-top: 44px; border-bottom: 1px solid var(--border); padding-bottom: 8px; font-size: clamp(1.1rem, 3.4vw, 1.25rem); color: var(--primary); font-weight: 600; scroll-margin-top: 16px; }
+        .meta { color: var(--muted); font-size: 0.95rem; margin: 0; }
         nav.toc { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin: 24px 0 40px; font-size: 0.92em; }
-        nav.toc a { color: var(--primary); text-decoration: none; margin-right: 14px; white-space: nowrap; display: inline-block; line-height: 1.9; }
+        nav.toc a { color: var(--primary); text-decoration: none; margin-right: 14px; display: inline-block; line-height: 1.9; }
         nav.toc a:hover { text-decoration: underline; }
         ol, ul { padding-left: 1.5em; }
         li { margin: 6px 0; color: var(--muted); }
         p { margin: 12px 0; color: var(--muted); }
+        strong { color: var(--text); }
+        .notice { background: color-mix(in srgb, var(--secondary) 10%, transparent); border-left: 3px solid var(--secondary); border-radius: 8px; padding: 12px 16px; }
+        .notice strong { color: var(--secondary); }
+
+        .table-wrap { overflow-x: auto; margin: 18px 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.94em; }
+        th, td { border: 1px solid var(--border); padding: 12px; text-align: left; vertical-align: top; color: var(--muted); }
+        th { background-color: var(--surface); color: var(--text); font-weight: 600; }
+        td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
+
         .footer-company { margin-top: 60px; border-top: 1px solid var(--border); padding-top: 24px; font-size: 0.88rem; color: var(--muted); line-height: 1.8; }
+
+        @media (max-width: 560px) {
+            header { flex-direction: column; align-items: flex-start; }
+            table, thead, tbody, tr, th, td { display: block; width: 100%; }
+            thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+            tr { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; padding: 4px 0; background: var(--surface); }
+            td { border: none; padding: 6px 14px; white-space: normal !important; }
+            td::before { content: attr(data-label); display: block; font-size: 0.8em; color: var(--primary); font-weight: 600; }
+        }
     </style>
 </head>
 <body>
@@ -44,7 +69,7 @@
 <header>
     <div>
         <h1>이용약관</h1>
-        <p class="meta">서비스명: 솜니웨이브 · 시행일자: 2026년 11월 27일</p>
+        <p class="meta">서비스명: 솜니웨이브 · 시행일자: 2026년 12월 1일</p>
     </div>
     <a href="../index.html" class="back-link">← 홈으로 이동하기</a>
 </header>
@@ -58,7 +83,7 @@
     <a href="#a6">제6조 기기 권한</a>
     <a href="#a7">제7조 이용시간 및 중단</a>
     <a href="#a8">제8조 소셜 로그인 및 게스트 이용</a>
-    <a href="#a9">제9조 유료 구독 및 무료 체험</a>
+    <a href="#a9">제9조 구독 상품 및 정기 결제</a>
     <a href="#a10">제10조 청약철회 및 환불</a>
     <a href="#a11">제11조 의학적 면책 조항</a>
     <a href="#a12">제12조 이용자의 의무</a>
@@ -73,12 +98,12 @@
 <h2 id="a2">제2조 (용어의 정의)</h2>
 <p>① 이 약관에서 사용하는 용어의 정의는 다음과 같습니다.</p>
 <ol>
-    <li>“서비스”란 회사가 제공하는 AI 수면 패턴 분석, 수면 기록·리포트, 수면 음악 및 사운드 믹스 재생 등 모바일 앱 솜니웨이브와 이에 부수하는 모든 서비스를 말합니다.</li>
+    <li>“서비스”란 회사가 제공하는 AI 수면 패턴 분석, 수면 기록·리포트, 수면 음악 및 바이노럴 뇌파 재생 등 모바일 앱 솜니웨이브와 이에 부수하는 모든 서비스를 말합니다.</li>
     <li>“이용자”란 서비스를 이용하는 회원(소셜 로그인 회원) 및 비회원(게스트 이용자)을 통칭합니다.</li>
     <li>“소셜 회원”이란 Google, Kakao 등 외부 소셜 로그인 계정을 연동하여 회원가입을 완료하고 서비스를 이용하는 자를 말합니다.</li>
-    <li>“게스트 이용자”란 회원가입 절차 없이 기기 내부의 익명 식별자를 통해 제한된 기능을 이용하는 비회원을 말합니다.</li>
-    <li>“유료 구독”이란 Google Play 등 앱 스토어를 통해 정기적으로 요금을 결제하고 프리미엄 기능을 이용하는 계약을 말합니다.</li>
-    <li>“무료 체험”이란 정기구독 가입 전 회사가 제공하는 일정 기간의 무료 이용 혜택을 말합니다.</li>
+    <li>“게스트 이용자”란 회원가입 절차 없이 기기 내부에서 서비스를 이용하는 비회원을 말합니다.</li>
+    <li>“유료 구독”이란 Google Play를 통해 정기적으로 요금을 결제하고 프리미엄 기능을 이용하는 계약을 말합니다.</li>
+    <li>“무료 체험”이란 정기구독 가입 시 회사가 제공하는 일정 기간의 무료 이용 혜택을 말합니다.</li>
     <li>“콘텐츠”란 서비스에서 제공하는 수면 음악, 자연음, 음향, 텍스트, 이미지, 수면 분석 리포트 등 디지털 콘텐츠를 말합니다.</li>
 </ol>
 
@@ -93,16 +118,17 @@
 
 <h2 id="a5">제5조 (서비스의 내용)</h2>
 <p>① 회사는 다음과 같은 서비스를 제공합니다.<br>
-1. AI 기반 수면 패턴 측정 및 분석 (마이크 소음 dB, 가속도 센서 활용)<br>
-2. 어제와 오늘, 주간·월간 수면 데이터 비교 및 AI 맞춤 수면 개선 리포트<br>
-3. 프리미엄 수면 음악, 자연음 및 사운드 믹스 재생<br>
-4. 기타 회사가 개발하거나 제휴를 통해 제공하는 수면 웰니스 콘텐츠<br>
-② 서비스의 일부 기능은 유료 구독(솜니웨이브 프리미엄) 형태로 제공될 수 있습니다.</p>
+1. AI 기반 수면 패턴 측정 및 분석 (마이크 소리 크기·호흡 패턴, 움직임 센서 활용, 기기 내부 처리)<br>
+2. 어제와 오늘, 주간·월간 수면 데이터 비교 및 맞춤 수면 개선 조언·리포트<br>
+3. 수면 음악, 자연음 및 바이노럴 뇌파 재생<br>
+4. 기상 알람, 스마트 알람 및 취침 알림<br>
+5. 기타 회사가 개발하거나 제휴를 통해 제공하는 수면 웰니스 콘텐츠<br>
+② 서비스의 일부 기능은 유료 구독(솜니웨이브 프리미엄) 형태로 제공되며, 그 범위는 제9조에서 정합니다.</p>
 
 <h2 id="a6">제6조 (기기 권한 및 센서 사용)</h2>
-<p>① 서비스는 수면 분석 및 음악 재생을 위해 마이크(RECORD_AUDIO), 신체 활동 센서(가속도계·자이로스코프), 알림(POST_NOTIFICATIONS) 등의 기기 권한을 요청할 수 있습니다.<br>
-② 이용자는 권한 허용을 거부할 수 있으나, 필수 권한(마이크 및 센서) 거부 시 수면 측정 및 AI 분석 기능 이용이 제한될 수 있습니다.<br>
-③ 마이크를 통해 수집되는 오디오 데이터는 온디바이스(기기 내부)에서 실시간으로 소음 크기(dB) 및 패턴 분석용으로만 처리되며, 원음 자체는 외부 서버로 전송되거나 저장되지 않습니다.</p>
+<p>① 서비스는 수면 분석, 알람 및 음악 재생을 위해 마이크(RECORD_AUDIO), 움직임 센서(가속도계·자이로스코프), 알림(POST_NOTIFICATIONS), 정확한 알람 예약 등의 기기 권한을 요청할 수 있습니다.<br>
+② 이용자는 권한 허용을 거부할 수 있으나, 필수 권한(마이크) 거부 시 수면 측정 및 분석 기능 이용이 제한될 수 있습니다.<br>
+③ 마이크를 통해 들어오는 소리는 기기 내부에서 실시간으로 소리 크기(dB) 및 호흡 패턴 분석에만 쓰이며, 녹음 원본은 저장되거나 외부 서버로 전송되지 않습니다.</p>
 
 <h2 id="a7">제7조 (서비스 이용시간 및 중단)</h2>
 <p>① 서비스는 연중무휴, 1일 24시간 제공함을 원칙으로 합니다.<br>
@@ -110,31 +136,72 @@
 
 <h2 id="a8">제8조 (소셜 로그인 및 게스트 이용)</h2>
 <p>① 소셜 회원은 외부 소셜 계정(Google, Kakao 등)을 연동하여 가입하며, 회사는 서비스 운영에 필요한 최소한의 정보를 수집합니다.<br>
-② 게스트 이용자는 별도의 회원가입 없이 기기 내부의 익명 식별자(UUID)를 기반으로 서비스를 이용할 수 있습니다.<br>
-③ 게스트 이용자의 데이터 유실 면책: 게스트 이용자의 수면 기록 및 설정 데이터는 클라우드 서버가 아닌 기기 내부에만 저장됩니다. 따라서 앱 삭제, 기기 변경, OS 초기화, 캐시·데이터 삭제 시 모든 기록이 영구적으로 유실되며 회사는 이를 복구할 책임이 없습니다.<br>
-④ 구독 권한의 안정적인 유지와 데이터 백업을 위해 회사는 소셜 계정 연동을 강력히 권장합니다.</p>
+② 게스트 이용자는 별도의 회원가입 없이 서비스를 이용할 수 있습니다.<br>
+③ 게스트 이용자의 데이터 유실 면책: 게스트 이용자의 수면 기록 및 설정 데이터는 서버가 아닌 기기 내부에만 저장됩니다. 따라서 앱 삭제, 기기 변경, OS 초기화, 캐시·데이터 삭제 시 모든 기록이 영구적으로 유실되며 회사는 이를 복구할 책임이 없습니다.<br>
+④ 구독 권한의 안정적인 유지와 데이터 백업을 위해 회사는 소셜 계정 연동을 권장합니다.</p>
 
-<h2 id="a9">제9조 (유료 구독 및 무료 체험)</h2>
-<p>① 유료 구독(월간 플랜, 연간 플랜)의 요금, 결제 주기 및 혜택은 앱 내 구독 화면에 명시된 바에 따릅니다.<br>
-② 7일 무료 체험은 Google Play 계정당 최초 1회에 한하여 제공되며, 무료 체험 기간 종료 최소 24시간 전까지 구독을 취소하지 않으면 선택한 플랜의 정상 요금이 자동으로 청구됩니다.<br>
-③ 정기 구독은 이용자가 직접 Google Play 스토어 설정에서 해지하기 전까지 매 결제 주기마다 자동으로 갱신됩니다.<br>
-④ 정기구독 해지 안내: 스마트폰에서 단순히 앱을 삭제하거나 앱 내 회원 탈퇴를 하는 것만으로는 정기구독 결제가 해지되지 않습니다. 반드시 Google Play 스토어 앱의 [프로필 > 결제 및 정기 결제 > 정기 결제]에서 구독을 취소하셔야 합니다.</p>
+<h2 id="a9">제9조 (구독 상품, 정기 결제 및 무료 체험)</h2>
+<p>① <strong>구독 상품 정보</strong>: 회사가 제공하는 유료 구독 상품은 다음과 같습니다.</p>
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>상품</th><th>구독 기간</th><th>요금 (VAT 포함)</th><th>무료 체험</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td data-label="상품">솜니웨이브 프리미엄 월간</td>
+            <td data-label="구독 기간">1개월 단위 자동 갱신</td>
+            <td data-label="요금 (VAT 포함)">월 7,900원</td>
+            <td data-label="무료 체험">7일 (최초 1회)</td>
+        </tr>
+        <tr>
+            <td data-label="상품">솜니웨이브 프리미엄 연간</td>
+            <td data-label="구독 기간">12개월 단위 자동 갱신</td>
+            <td data-label="요금 (VAT 포함)">연 39,000원</td>
+            <td data-label="무료 체험">7일 (최초 1회)</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+<p>위 요금은 정가이며, 출시 기념 할인 등 프로모션 가격이 적용되는 경우 구매 시 앱 구독 화면 및 Google Play 결제 화면에 표시된 금액이 적용됩니다. 구매 시점에 적용된 요금은 구독을 유지하는 동안 같은 금액으로 갱신됩니다.</p>
+
+<p>② <strong>유료 서비스의 범위</strong>: 유료 구독 기간 동안 다음 기능을 이용할 수 있습니다.</p>
+<ol>
+    <li>프리미엄 수면 음악 및 자연음 전체 무제한 재생</li>
+    <li>바이노럴 뇌파 프리셋 전체, 측정 중 수면 단계에 맞춰 뇌파를 바꾸는 적응형 뇌파</li>
+    <li>리포트의 깬 순간 원인 분석 및 맞춤 수면 개선 조언</li>
+    <li>월간 수면 요약 및 6개월 수면 추세</li>
+    <li>홈 화면 위젯의 수면 브리핑</li>
+</ol>
+<p>수면 측정, 기본 수면 리포트(수면 점수·단계·소음), 무료 수면 음악, 기상 알람·스마트 알람·취침 알림은 구독 없이 이용할 수 있습니다. 유료 서비스의 세부 구성은 서비스 개선에 따라 추가되거나 변경될 수 있으며, 이용자에게 불리한 변경은 제3조에 따라 사전에 공지합니다.</p>
+
+<p>③ <strong>정기 결제 및 청구 시점</strong></p>
+<ol>
+    <li>결제는 Google Play 인앱 결제로 이루어지며, 이용자의 Google Play 계정에 등록된 결제 수단으로 청구됩니다.</li>
+    <li>첫 결제는 무료 체험이 있는 경우 <strong>무료 체험 기간이 끝나는 시점</strong>에, 무료 체험이 없는 경우 구독을 시작한 시점에 청구됩니다.</li>
+    <li>이후에는 매 구독 기간(월간 1개월, 연간 12개월)이 끝나는 시점에 다음 기간의 요금이 자동으로 청구되며, 이용자가 해지하기 전까지 같은 주기로 갱신됩니다.</li>
+    <li>구독 기간 중 해지하면 이미 결제한 기간이 끝날 때까지 유료 서비스를 이용할 수 있고, 다음 기간부터는 청구되지 않습니다.</li>
+    <li>결제 수단 문제로 청구가 실패하면 Google Play 정책에 따른 유예 기간 동안 결제가 다시 시도될 수 있으며, 끝내 결제되지 않으면 구독이 종료됩니다.</li>
+</ol>
+
+<p>④ <strong>무료 체험 및 유료 전환</strong></p>
+<p class="notice">7일 무료 체험은 Google 계정당 최초 1회에 한하여 제공됩니다. <strong>무료 체험 기간 중 구독을 해지하지 않으면, 체험 기간이 끝나는 즉시 선택한 플랜(월간 또는 연간)의 유료 정기결제로 자동 전환되어 요금이 청구됩니다.</strong> 회사는 체험 종료 2일 전에 앱 알림으로 이를 안내하며, 이용자는 체험 기간 안에 언제든 해지하여 요금 청구를 막을 수 있습니다.</p>
+
+<p>⑤ <strong>정기구독 해지 방법</strong>: 스마트폰에서 앱을 삭제하거나 앱 내 회원 탈퇴를 하는 것만으로는 정기구독 결제가 해지되지 않습니다. 반드시 Google Play 스토어 앱의 [프로필 &gt; 결제 및 정기 결제 &gt; 정기 결제]에서 구독을 취소하셔야 합니다. 앱 내 [설정 &gt; 구독 관리]에서도 해당 화면으로 이동할 수 있습니다.</p>
 
 <h2 id="a10">제10조 (청약철회 및 환불)</h2>
 <p>① 인앱 결제를 통한 유료 구독의 청약철회, 결제 취소 및 환불은 원칙적으로 Google Play 스토어의 환불 정책 및 고객지원 절차에 따릅니다.<br>
-② 디지털 콘텐츠의 특성상 결제 후 즉시 프리미엄 음원 이용 및 AI 리포트 조회가 개시된 경우, 관련 법령 및 스토어 정책에 따라 청약철회가 제한될 수 있습니다.</p>
+② 디지털 콘텐츠의 특성상 결제 후 즉시 프리미엄 음원 이용 및 프리미엄 리포트 조회가 개시된 경우, 관련 법령 및 스토어 정책에 따라 청약철회가 제한될 수 있습니다.</p>
 
-<h2 id="a11">제11조 (의학적 면책 조항 및 측정 오차)</h2>
+<h2 id="a11">제11조 (의학적 면책 조항)</h2>
 <p>① 솜니웨이브는 질병의 진단, 치료, 경감, 처치 또는 예방을 목적으로 하는 의료기기가 아니며, 제공되는 수면 분석 및 리포트는 일반적인 웰니스(Wellness) 정보를 제공하기 위한 것입니다.<br>
-② 본 앱의 분석 데이터나 AI 조언은 전문 의료인의 진료나 수면다원검사를 대체할 수 없으며, 불면증이나 수면무호흡증 등 수면 장애가 의심되는 경우 반드시 전문 의료기관을 방문하시기 바랍니다.<br>
-③ 측정 오차 안내: 스마트폰 기종별 마이크 성능 차이나 주변 환경(선풍기, 에어컨, TV 소리, 동반 수면자 등)에 따라 수면 분석 점수와 단계 측정에 오차가 발생할 수 있습니다.<br>
-④ 수면 음악이나 바이노럴 비트는 졸음을 유발할 수 있으므로 운전 중이거나 위험한 기계 조작 중에는 절대 청취하지 마십시오.</p>
+② 본 앱의 분석 데이터나 수면 개선 조언은 전문 의료인의 진료나 수면다원검사를 대체할 수 없으며, 불면증이나 수면무호흡증 등 수면 장애가 의심되는 경우 반드시 전문 의료기관을 방문하시기 바랍니다.</p>
 
 <h2 id="a12">제12조 (이용자의 의무 및 금지행위)</h2>
 <p>이용자는 타인의 계정 도용, 허위 정보 등록, 앱 역설계(리버스 엔지니어링), 서버 과부하 유발, 콘텐츠 무단 추출·배포 등의 행위를 해서는 안 됩니다.</p>
 
 <h2 id="a13">제13조 (지식재산권 및 콘텐츠 이용 제한)</h2>
-<p>① 서비스 내에 게재된 UI/UX 디자인, 텍스트, AI 알고리즘, 수면 음악 및 자연음 음원에 대한 지식재산권은 회사에 귀속되며, 이용자는 비상업적 개인 용도로만 제한적으로 이용할 수 있습니다.<br>
+<p>① 서비스 내에 게재된 UI/UX 디자인, 텍스트, 분석 알고리즘, 수면 음악 및 자연음 음원에 대한 지식재산권은 회사에 귀속되며, 이용자는 비상업적 개인 용도로만 제한적으로 이용할 수 있습니다.<br>
 ② 서비스 내 일부 음원 및 콘텐츠는 정당한 라이선스 계약을 통해 제공되며, 이용자는 앱 외부로 음원을 추출·복제·배포할 수 없습니다.</p>
 
 <h2 id="a14">제14조 (책임의 제한)</h2>
@@ -147,8 +214,8 @@
 <div class="footer-company">
     <p style="margin: 0;">
         상호명: 솜니웨이브 | 대표자: 김민수 | 사업자등록번호: 194-03-03720<br>
-        통신판매업 신고: 신고 진행 중 (발급 후 즉시 기재 예정)<br>
-        사업장 주소: 부산광역시 동래구 명장로 149, 3층 0274호(안락동)<br>
+        통신판매업 신고: 제 2026-부산동래-0722 호<br>
+        사업장 주소: 부산광역시 동래구 명장로 149, 3층 U274호(안락동)<br>
         대표전화(사업자 연락처): 010-2611-3293 (※ 고객 상담은 카카오톡 및 이메일로만 진행)<br>
         공식 이메일: contact@somniwave-official.com
     </p>

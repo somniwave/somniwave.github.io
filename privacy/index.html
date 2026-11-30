@@ -6,41 +6,67 @@
     <title>개인정보처리방침 — 솜니웨이브 (SomniWave)</title>
     <link rel="canonical" href="https://somniwave-official.com/privacy/">
     <style>
+        /* 브랜드 포인트 색은 앱 SleepTheme.primary / secondary 만 쓴다. 나머지는 앱 다크 테마 중립색. */
         :root {
-            --bg: #0B0C1E;
-            --surface: #151736;
             --primary: #9D96FF;
+            --secondary: #FFEAA7;
+            --bg: #0B0C1E;
+            --surface: #181A3A;
             --text: #F5F4FF;
-            --muted: #9aa5be;
-            --border: #3A3860;
+            --muted: #B4B0D9;
+            --border: #4A4870;
         }
+        * { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+            font-size: clamp(0.94rem, 2.4vw, 1rem);
             line-height: 1.8;
             color: var(--muted);
-            max-width: 860px;
+            max-width: 920px;
             margin: 0 auto;
-            padding: 40px 24px 100px;
+            padding: clamp(24px, 6vw, 40px) clamp(16px, 4vw, 24px) 100px;
             word-break: keep-all;
+            overflow-wrap: anywhere;
             background: var(--bg);
         }
-        header { margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
-        .back-link { color: var(--primary); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .back-link { color: var(--primary); text-decoration: none; font-weight: 500; font-size: 0.95rem; white-space: nowrap; }
         .back-link:hover { text-decoration: underline; }
-        h1 { font-size: 1.8rem; color: var(--text); margin: 0 0 10px; }
-        h2 { margin-top: 44px; border-bottom: 1px solid var(--border); padding-bottom: 8px; font-size: 1.25rem; color: var(--primary); font-weight: 600; }
-        .meta { color: var(--muted); font-size: 0.95rem; }
+        h1 { font-size: clamp(1.5rem, 5vw, 1.8rem); color: var(--text); margin: 0 0 10px; }
+        h2 { margin-top: 44px; border-bottom: 1px solid var(--border); padding-bottom: 8px; font-size: clamp(1.1rem, 3.4vw, 1.25rem); color: var(--primary); font-weight: 600; scroll-margin-top: 16px; }
+        .meta { color: var(--muted); font-size: 0.95rem; margin: 0; }
         nav.toc { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin: 24px 0 40px; font-size: 0.92em; }
-        nav.toc a { color: var(--primary); text-decoration: none; margin-right: 14px; white-space: nowrap; display: inline-block; line-height: 1.9; }
+        nav.toc a { color: var(--primary); text-decoration: none; margin-right: 14px; display: inline-block; line-height: 1.9; }
         nav.toc a:hover { text-decoration: underline; }
-        .table-wrap { overflow-x: auto; margin: 18px 0; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.94em; }
-        th, td { border: 1px solid var(--border); padding: 12px; text-align: left; vertical-align: top; color: var(--muted); }
-        th { background-color: var(--surface); color: var(--text); font-weight: 600; }
+        a { color: var(--primary); }
         ol, ul { padding-left: 1.5em; }
         li { margin: 6px 0; color: var(--muted); }
         p { margin: 12px 0; color: var(--muted); }
+        strong { color: var(--text); }
+        small { color: var(--muted); }
+        .notice { background: color-mix(in srgb, var(--secondary) 10%, transparent); border-left: 3px solid var(--secondary); border-radius: 8px; padding: 12px 16px; }
+        .notice strong { color: var(--secondary); }
+
+        .table-wrap { overflow-x: auto; margin: 18px 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+        th, td { border: 1px solid var(--border); padding: 12px; text-align: left; vertical-align: top; color: var(--muted); }
+        th { background-color: var(--surface); color: var(--text); font-weight: 600; white-space: nowrap; }
+        td:first-child { color: var(--text); font-weight: 600; min-width: 8.5em; }
+        .tag { display: inline-block; white-space: nowrap; font-size: 0.78em; font-weight: 700; padding: 1px 8px; border-radius: 999px; margin-top: 4px; }
+        .tag-server { color: var(--primary); border: 1px solid var(--primary); }
+        .tag-device { color: var(--secondary); border: 1px solid var(--secondary); }
+
         .footer-company { margin-top: 60px; border-top: 1px solid var(--border); padding-top: 24px; font-size: 0.88rem; color: var(--muted); line-height: 1.8; }
+
+        @media (max-width: 640px) {
+            header { flex-direction: column; align-items: flex-start; }
+            table, thead, tbody, tr, th, td { display: block; width: 100%; }
+            thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+            tr { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; padding: 4px 0; background: var(--surface); }
+            td { border: none; padding: 6px 14px; min-width: 0 !important; }
+            td::before { content: attr(data-label); display: block; font-size: 0.8em; color: var(--primary); font-weight: 600; }
+        }
     </style>
 </head>
 <body>
@@ -48,7 +74,7 @@
 <header>
     <div>
         <h1>개인정보처리방침</h1>
-        <p class="meta">서비스명: 솜니웨이브 · 시행일자: 2026년 11월 27일</p>
+        <p class="meta">서비스명: 솜니웨이브 · 시행일자: 2026년 12월 1일</p>
     </div>
     <a href="../index.html" class="back-link">← 홈으로 이동하기</a>
 </header>
@@ -56,121 +82,202 @@
 <p>솜니웨이브(이하 ‘회사’)는 「개인정보 보호법」 및 관련 법령에 따라 솜니웨이브(SomniWave, 이하 ‘서비스’) 이용자의 개인정보를 보호하고, 이와 관련한 고충을 신속하고 원활하게 처리할 수 있도록 다음과 같이 개인정보처리방침을 수립·공개합니다.</p>
 
 <nav class="toc">
-    <a href="#p1">제1조 수집 목적</a>
-    <a href="#p2">제2조 수집 항목</a>
+    <a href="#p1">제1조 처리 목적</a>
+    <a href="#p2">제2조 수집 항목·방법·목적</a>
     <a href="#p3">제3조 기기 권한 및 센서</a>
     <a href="#p4">제4조 보유 및 파기</a>
     <a href="#p5">제5조 제3자 제공</a>
-    <a href="#p6">제6조 처리 위탁 및 SDK</a>
-    <a href="#p7">제7조 국외 이전</a>
-    <a href="#p8">제8조 계정 또는 데이터 삭제</a>
-    <a href="#p9">제9조 이용자 권리</a>
-    <a href="#p10">제10조 안전성 조치</a>
-    <a href="#p11">제11조 보호책임자</a>
+    <a href="#p6">제6조 건강 정보 비공유 원칙</a>
+    <a href="#p7">제7조 처리 위탁</a>
+    <a href="#p8">제8조 국외 이전</a>
+    <a href="#p9">제9조 계정 또는 데이터 삭제</a>
+    <a href="#p10">제10조 이용자 권리</a>
+    <a href="#p11">제11조 안전성 조치</a>
+    <a href="#p12">제12조 보호책임자</a>
 </nav>
 
 <h2 id="p1">제1조 (개인정보의 처리 목적)</h2>
-<p>회사는 다음의 목적을 위하여 최소한의 개인정보를 처리합니다.<br>
-1. 회원가입 및 관리: 소셜 로그인 회원 식별·인증, 게스트 익명 식별, 회원 자격 유지·관리, 부정이용 방지<br>
-2. 서비스 제공: AI 기반 수면 패턴 분석, 수면 기록·리포트, 수면 음악 및 사운드 믹스 재생, 맞춤형 수면 개선 조언 생성<br>
-3. 유료 구독 및 결제: Google Play 인앱 구독 결제 처리, 7일 무료체험 관리, 구독 상태 동기화 및 환불·청약철회 대응<br>
-4. 고객 지원: 카카오톡 채널 및 공식 이메일 문의 접수, 불만 처리, 공지사항 전달<br>
-5. 서비스 안정성: 앱 오류 분석(Crashlytics), 이용 통계 분석(Analytics), 푸시 알림(FCM) 발송</p>
+<p>회사는 다음의 목적을 위하여 최소한의 개인정보를 처리하며, 목적별로 처리하는 항목은 제2조 표의 해당 행과 같습니다. 이 목적 외의 용도로는 이용하지 않으며, 목적이 바뀌는 경우 별도 동의를 받습니다.</p>
+<ol>
+    <li>회원 식별 및 계정 관리 — 제2조 ①·②</li>
+    <li>수면 기록 백업·복원 및 위젯 수면 브리핑 — 제2조 ③</li>
+    <li>수면 단계 분석, 리포트 및 수면 개선 조언 생성 (기기 내부 처리) — 제2조 ④</li>
+    <li>유료 구독 결제 확인, 무료 체험 관리, 환불·청약철회 대응 — 제2조 ⑤</li>
+    <li>앱 오류 분석 및 이용 통계를 통한 서비스 개선 — 제2조 ⑥</li>
+    <li>고객 문의 응대 — 제2조 ⑦</li>
+</ol>
 
-<h2 id="p2">제2조 (처리하는 개인정보의 항목 및 수집 방법)</h2>
-<p>① 회사는 서비스 제공을 위해 다음과 같이 개인정보를 수집합니다.</p>
+<h2 id="p2">제2조 (처리하는 개인정보의 항목, 수집 방법 및 목적)</h2>
+<p>회사는 서비스 제공을 위해 다음과 같이 개인정보를 처리합니다. <span class="tag tag-server">서버 저장</span>은 회사 서버로 전송·저장되는 정보, <span class="tag tag-device">기기 내부</span>는 이용자의 스마트폰 안에서만 처리되고 회사 서버로 전송되지 않는 정보입니다.</p>
 <div class="table-wrap">
 <table>
     <thead>
         <tr>
             <th>구분</th>
             <th>수집 항목</th>
+            <th>수집 방법</th>
             <th>수집 목적</th>
         </tr>
     </thead>
     <tbody>
         <tr>
-            <td>소셜 로그인</td>
-            <td>소셜 고유 식별자(UID), 이메일 주소, 프로필 정보(닉네임 등)</td>
-            <td>회원 식별, 계정 복구, 멀티디바이스 구독 동기화</td>
+            <td data-label="구분">① 소셜 로그인<br><span class="tag tag-server">서버 저장</span></td>
+            <td data-label="수집 항목">소셜 계정 고유 식별자(Google·Kakao), 이메일 주소, 닉네임</td>
+            <td data-label="수집 방법">이용자가 Google 또는 Kakao 로그인 시 해당 사업자로부터 이용자 동의 하에 제공받음</td>
+            <td data-label="수집 목적">회원 식별 및 인증, 로그인 유지, 계정 복구, 구독 권한 연결</td>
         </tr>
         <tr>
-            <td>게스트 이용</td>
-            <td>기기 내부 익명 식별자(UUID)</td>
-            <td>비회원 상태에서의 로컬 수면 기록 및 설정 유지</td>
+            <td data-label="구분">② 계정 이용 정보<br><span class="tag tag-server">서버 저장</span></td>
+            <td data-label="수집 항목">회원 고유번호, 가입·최근 로그인 일시, 닉네임 변경 일시, 연결된 소셜 계정 종류, 회원 탈퇴 사유(선택 입력)</td>
+            <td data-label="수집 방법">서비스 이용 과정에서 자동 생성, 탈퇴 사유는 이용자가 직접 입력</td>
+            <td data-label="수집 목적">계정 관리, 부정 이용 방지, 탈퇴 처리 및 서비스 개선</td>
         </tr>
         <tr>
-            <td>유료 구독</td>
-            <td>Google Play 구매 토큰, 상품 ID, 결제 일시, 구독 상태</td>
-            <td>프리미엄 구독 권한 인증 및 만료 관리</td>
+            <td data-label="구분">③ 수면 기록 (건강 정보)<br><span class="tag tag-server">서버 저장 · 회원만</span></td>
+            <td data-label="수집 항목">수면 날짜, 수면 단계별 시간(깸·얕은잠·깊은잠·렘)과 단계 타임라인, 잠들기까지 걸린 시간, 수면 효율, 깬 횟수, 밤사이 평균 소음(dB)</td>
+            <td data-label="수집 방법">수면 측정이 끝나면 기기에서 계산한 결과를 소셜 로그인 회원에 한해 서버로 백업 (게스트는 전송하지 않음)</td>
+            <td data-label="수집 목적">기기 변경·재설치 시 수면 기록 복원, 홈 화면 위젯 수면 브리핑 제공</td>
         </tr>
         <tr>
-            <td>자동 수집</td>
-            <td>기기 모델명, OS 버전, 앱 버전, 푸시 토큰(FCM), 비정상 종료 로그</td>
-            <td>푸시 알림 발송, 앱 안정성 개선 및 성능 진단</td>
+            <td data-label="구분">④ 측정 중 센서 데이터 및 설문<br><span class="tag tag-device">기기 내부</span></td>
+            <td data-label="수집 항목">마이크로 측정한 소리 크기(dB)·호흡 패턴 특징값, 가속도·자이로 센서 움직임 값, 온보딩 수면 설문 답변(수면 목표·고민)</td>
+            <td data-label="수집 방법">수면 측정 중 기기 센서로 실시간 처리, 설문은 이용자가 직접 입력. <strong>녹음 원본을 포함해 회사 서버로 전송하지 않음</strong></td>
+            <td data-label="수집 목적">수면 단계 분석, 깬 순간 원인 분석, 수면 리포트와 수면 개선 조언 생성</td>
+        </tr>
+        <tr>
+            <td data-label="구분">⑤ 유료 구독<br><span class="tag tag-server">서버 저장</span></td>
+            <td data-label="수집 항목">Google Play 구매 토큰, 주문번호, 구독 상품 ID, 구독 시작·만료 일시, 자동 갱신 여부, 구독 상태</td>
+            <td data-label="수집 방법">이용자가 구독을 결제·복원할 때 Google Play 및 RevenueCat을 통해 수집</td>
+            <td data-label="수집 목적">프리미엄 이용 권한 확인, 무료 체험·만료·갱신 관리, 환불·청약철회 대응</td>
+        </tr>
+        <tr>
+            <td data-label="구분">⑥ 앱 이용 기록 및 진단 정보<br><span class="tag tag-server">Firebase</span></td>
+            <td data-label="수집 항목">앱 이용 이벤트(화면 이동, 기능 사용), 비정상 종료(크래시) 로그, 기기 모델, OS 버전, 앱 버전, 회원 고유번호</td>
+            <td data-label="수집 방법">Firebase Analytics 및 Crashlytics를 통해 앱 사용 중 자동 수집</td>
+            <td data-label="수집 목적">앱 오류 분석 및 안정성 개선, 기능 이용 통계 분석</td>
+        </tr>
+        <tr>
+            <td data-label="구분">⑦ 고객 문의</td>
+            <td data-label="수집 항목">카카오톡 채널 프로필 정보 또는 이메일 주소, 문의 내용</td>
+            <td data-label="수집 방법">이용자가 카카오톡 채널, 이메일, Google Forms로 문의할 때 직접 제공</td>
+            <td data-label="수집 목적">문의 및 불만 처리, 계정·데이터 삭제 요청 처리</td>
         </tr>
     </tbody>
 </table>
 </div>
-<p>② 게스트 이용자 안내: 게스트 이용자의 경우 이름, 이메일, 전화번호 등 개인식별정보(PII)를 일절 수집하지 않으며, 데이터는 클라우드가 아닌 기기 내부에만 저장됩니다.</p>
+<p><strong>게스트 이용자</strong>: 게스트로 이용하는 경우 이름, 이메일, 전화번호 등 개인식별정보를 수집하지 않으며, 수면 기록과 설정은 회사 서버로 전송되지 않고 기기 내부에만 저장됩니다. 다만 위 ⑥ 앱 이용 기록 및 진단 정보는 게스트 이용 시에도 수집됩니다.</p>
+<p><strong>수집하지 않는 정보</strong>: 회사는 위치 정보, 연락처, 사진·파일, 광고 식별자를 수집하지 않습니다.</p>
 
-<h2 id="p3">제3조 (기기 권한 및 민감 센서 데이터 처리)</h2>
-<p>① 마이크(RECORD_AUDIO): 수면 중 코골이, 잠꼬대, 호흡음 및 주변 소음 크기(dB) 분석을 위해 사용됩니다. 마이크 데이터는 온디바이스(기기 내부)에서 실시간 분석용으로만 처리되며 원음 오디오 파일은 서버로 전송되거나 저장되지 않습니다.<br>
-② 신체 활동 센서(가속도계·자이로스코프): 수면 중 뒤척임 및 수면 단계(렘·얕은잠·깊은잠) 측정을 위해 사용됩니다.<br>
-③ 알림 및 포그라운드 서비스: 취침 리마인더, 스마트 기상 알람, 밤새 수면 측정 유지를 위해 사용됩니다.</p>
+<h2 id="p3">제3조 (기기 권한 및 센서 데이터 처리)</h2>
+<p>① 마이크(RECORD_AUDIO): 수면 중 주변 소리 크기(dB)와 호흡 패턴을 분석하기 위해 사용됩니다. 소리는 기기 내부에서 실시간 분석에만 쓰이며, 녹음 원본은 저장되거나 서버로 전송되지 않습니다.<br>
+② 움직임 센서(가속도계·자이로스코프): 수면 중 뒤척임을 감지하여 수면 단계(렘·얕은잠·깊은잠)를 측정하는 데 사용됩니다. 별도 권한 없이 사용되며 기기 내부에서만 처리됩니다.<br>
+③ 알림, 정확한 알람, 전체 화면 알림 및 포그라운드 서비스: 취침 알림, 기상·스마트 알람, 무료 체험 종료 안내, 밤새 수면 측정 유지를 위해 사용됩니다.</p>
 
 <h2 id="p4">제4조 (개인정보의 보유 기간 및 파기 절차·방법)</h2>
-<p>① 회사는 회원 탈퇴 시 또는 목적 달성 시 개인정보를 지체 없이 파기합니다. 다만, 관계 법령에 따라 보존해야 하는 경우 아래와 같이 일정 기간 보관합니다.<br>
+<p>① 회사는 회원 탈퇴 시 또는 처리 목적 달성 시 개인정보를 지체 없이 파기합니다. 다만, 관계 법령에 따라 보존해야 하는 경우 아래와 같이 일정 기간 보관합니다.<br>
 - 계약 또는 청약철회 등에 관한 기록: 5년 (전자상거래법)<br>
 - 대금결제 및 재화 공급에 관한 기록(구독 결제 내역): 5년 (전자상거래법)<br>
-- 소비자 분쟁 처리에 관한 기록: 3년 (전자상거래법)<br>
-- 웹사이트 방문 기록 (통신비밀보호법): 3개월</p>
-<p>② 파기 절차 및 방법:<br>
-- 파기 절차: 보유 기간이 경과하거나 처리 목적이 달성된 개인정보는 지체 없이 파기하며, 법령에 따라 보존해야 하는 정보는 별도의 데이터베이스(DB)로 옮겨져 내부 방침 및 기타 관련 법령에 따라 일정 기간 보관된 후 파기됩니다.<br>
-- 파기 방법: 전자적 파일 형태의 정보는 복구 및 재생이 불가능한 기술적 방법(로우레벨 포맷 및 데이터 영구 덮어쓰기)을 사용하여 삭제하며, 종이 문서는 분쇄하거나 소각하여 파기합니다.</p>
+- 소비자 불만 또는 분쟁 처리에 관한 기록: 3년 (전자상거래법)<br>
+- 서비스 접속 기록: 3개월 (통신비밀보호법)</p>
+<p>② Firebase Analytics·Crashlytics 진단 정보는 회사가 설정한 보관 기간(최대 14개월)이 지나면 Google에 의해 자동 삭제됩니다.</p>
+<p>③ 파기 절차 및 방법:<br>
+- 파기 절차: 보유 기간이 경과하거나 처리 목적이 달성된 개인정보는 지체 없이 파기하며, 법령에 따라 보존해야 하는 정보는 별도의 데이터베이스(DB)로 옮겨져 일정 기간 보관된 후 파기됩니다.<br>
+- 파기 방법: 전자적 파일 형태의 정보는 복구 및 재생이 불가능한 기술적 방법으로 영구 삭제하며, 종이 문서는 분쇄하거나 소각하여 파기합니다.</p>
 
 <h2 id="p5">제5조 (개인정보의 제3자 제공)</h2>
-<p>회사는 원칙적으로 이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만, 법령의 규정에 의거하거나 수사 목적으로 법령에 정해진 절차와 방법에 따라 수사기관의 요구가 있는 경우는 예외로 합니다.</p>
+<p>회사는 원칙적으로 이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만, 이용자가 사전에 동의한 경우 또는 법령의 규정에 의거하거나 수사 목적으로 법령에 정해진 절차와 방법에 따라 수사기관의 요구가 있는 경우는 예외로 합니다.</p>
 
-<h2 id="p6">제6조 (개인정보 처리 위탁, 관리감독 및 재위탁 제한)</h2>
-<p>① 회사는 원활한 서비스 제공을 위해 다음과 같이 개인정보 처리 업무를 위탁하고 있습니다.<br>
-- Google LLC: Firebase Auth (인증), Firestore (데이터 저장), FCM (푸시 알림), Firebase Analytics / Crashlytics (성능 분석), Google Play Billing (결제), 고객 문의 및 계정 또는 데이터 삭제 요청 접수(Google Forms)<br>
-- RevenueCat, Inc.: 인앱 구독 상태 관리 및 스토어 영수증 동기화<br>
-- 주식회사 카카오: 카카오 소셜 로그인 인증 및 1:1 고객 상담 연동</p>
-<p>② 관리·감독 및 재위탁 제한 고지: 회사는 위탁계약 체결 시 「개인정보 보호법」에 따라 위탁업무 수행목적 외 개인정보 처리금지, 기술적·관리적 보호조치, 재위탁 제한, 수탁자에 대한 관리·감독 및 손해배상 등 책임에 관한 사항을 계약서 등 문서에 명시하고, 수탁자가 개인정보를 안전하게 처리하는지 지속적으로 관리·감독합니다.</p>
+<h2 id="p6">제6조 (건강 정보 및 센서 데이터의 비공유 원칙)</h2>
+<p class="notice"><strong>회사는 수면 기록 등 건강 관련 정보와 마이크·움직임 센서 데이터를 광고, 마케팅, 맞춤형 광고, 데이터 브로커 판매 또는 그 밖의 어떠한 상업적 목적으로도 제3자에게 판매·대여·공유·제공하지 않습니다.</strong></p>
+<ol>
+    <li>건강 관련 정보는 제2조에 적힌 수면 기록 백업·복원, 수면 분석 및 리포트 제공 목적으로만 사용합니다.</li>
+    <li>건강 관련 정보를 신용 평가, 보험 가입 심사, 고용 판단 등 이용자에게 불이익을 줄 수 있는 목적으로 사용하거나 그러한 목적의 제3자에게 제공하지 않습니다.</li>
+    <li>건강 관련 정보를 광고 목적으로 이용자를 식별하거나 다른 서비스의 정보와 결합하지 않습니다.</li>
+    <li>회사 임직원이 개별 이용자의 건강 관련 정보를 열람하는 경우는 이용자의 요청·동의가 있는 경우, 보안 사고 대응 또는 법령 준수를 위해 필요한 경우로 한정합니다.</li>
+    <li>제7조의 수탁자는 회사의 위탁 업무 수행을 위해서만 정보를 처리하며, 이를 자체 목적으로 이용할 수 없습니다.</li>
+</ol>
 
-<h2 id="p7">제7조 (개인정보의 국외 이전 및 거부 방법)</h2>
-<p>① 회사는 글로벌 클라우드 인프라를 활용함에 따라 아래와 같이 개인정보가 국외로 이전될 수 있습니다.<br>
-- 이전받는 자: Google LLC, RevenueCat, Inc. (미국 등)<br>
-- 이전 항목: 이메일, 소셜 UID, 구매 토큰, 기기 토큰<br>
-- 이전 목적: 클라우드 인프라 운영, 인증 처리, 구독 상태 동기화</p>
-<p>② 국외 이전 거부 방법 및 제한 안내: 이용자는 앱 내 회원 탈퇴(계정 또는 데이터 삭제) 또는 고객센터 이메일을 통해 개인정보의 국외 이전을 거부할 수 있습니다. 다만, 국외 이전을 거부하시는 경우 로그인, 클라우드 수면 기록 동기화, 프리미엄 구독 복원 등 서비스의 정상적인 이용이 제한될 수 있습니다.</p>
+<h2 id="p7">제7조 (개인정보 처리 위탁, 관리감독 및 재위탁 제한)</h2>
+<p>① 회사는 원활한 서비스 제공을 위해 다음과 같이 개인정보 처리 업무를 위탁하고 있습니다.</p>
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>수탁자</th><th>위탁 업무</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td data-label="수탁자">Google LLC</td>
+            <td data-label="위탁 업무">Google Cloud 서버·데이터베이스 운영(서울 리전), Firebase Analytics·Crashlytics(이용 통계·오류 분석), Google 로그인 인증, Google Play 결제, Google Forms(계정·데이터 삭제 요청 접수)</td>
+        </tr>
+        <tr>
+            <td data-label="수탁자">RevenueCat, Inc.</td>
+            <td data-label="위탁 업무">인앱 구독 상태 관리 및 스토어 영수증 검증</td>
+        </tr>
+        <tr>
+            <td data-label="수탁자">주식회사 카카오</td>
+            <td data-label="위탁 업무">카카오 로그인 인증, 카카오톡 채널 1:1 상담</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+<p>② 관리·감독 및 재위탁 제한 고지: 회사는 위탁계약 체결 시 「개인정보 보호법」에 따라 위탁업무 수행목적 외 개인정보 처리금지, 기술적·관리적 보호조치, 재위탁 제한, 수탁자에 대한 관리·감독 및 손해배상 등 책임에 관한 사항을 계약서 등 문서에 명시하고, 수탁자가 개인정보를 안전하게 처리하는지 관리·감독합니다.</p>
 
-<h2 id="p8" style="scroll-margin-top: 40px;">제8조 (계정 또는 데이터 삭제 요청 #account-deletion)</h2>
-<p>① 이용자는 앱 내 [설정 > 계정 관리 > 회원 탈퇴] 경로를 통해 언제든지 즉시 계정과 데이터를 삭제할 수 있습니다.<br>
+<h2 id="p8">제8조 (개인정보의 국외 이전 및 거부 방법)</h2>
+<p>① 회원 정보, 수면 기록, 구독 정보를 저장하는 회사 서버와 데이터베이스는 Google Cloud 서울 리전(대한민국)에 있습니다. 다만 다음 정보는 서비스 제공을 위해 국외로 이전됩니다.</p>
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>이전받는 자 (연락처)</th><th>이전 국가</th><th>이전 항목</th><th>이전 목적</th><th>이전 시기 및 방법</th><th>보유 기간</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td data-label="이전받는 자 (연락처)">Google LLC (googlekrsupport@google.com)</td>
+            <td data-label="이전 국가">미국</td>
+            <td data-label="이전 항목">앱 이용 이벤트, 크래시 로그, 기기 모델·OS·앱 버전, 회원 고유번호</td>
+            <td data-label="이전 목적">이용 통계 및 오류 분석</td>
+            <td data-label="이전 시기 및 방법">앱 사용 시 네트워크로 수시 전송</td>
+            <td data-label="보유 기간">최대 14개월 또는 위탁 계약 종료 시까지</td>
+        </tr>
+        <tr>
+            <td data-label="이전받는 자 (연락처)">RevenueCat, Inc. (support@revenuecat.com)</td>
+            <td data-label="이전 국가">미국</td>
+            <td data-label="이전 항목">회원 고유번호, Google Play 구매 토큰, 구독 상품 ID·상태</td>
+            <td data-label="이전 목적">구독 상태 관리 및 영수증 검증</td>
+            <td data-label="이전 시기 및 방법">구독 결제·복원 시 네트워크로 전송</td>
+            <td data-label="보유 기간">회원 탈퇴 또는 위탁 계약 종료 시까지</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+<p>② 국외 이전 거부 방법 및 제한 안내: 이용자는 앱 내 회원 탈퇴(계정 또는 데이터 삭제) 또는 고객센터 이메일을 통해 개인정보의 국외 이전을 거부할 수 있습니다. 다만, 국외 이전을 거부하시는 경우 유료 구독 이용 등 서비스의 정상적인 이용이 제한될 수 있습니다.</p>
+
+<h2 id="p9" style="scroll-margin-top: 40px;">제9조 (계정 또는 데이터 삭제 요청)</h2>
+<p id="account-deletion">① 이용자는 앱 내 [설정 &gt; 계정 관리 &gt; 회원 탈퇴] 경로를 통해 언제든지 즉시 계정과 데이터를 삭제할 수 있습니다. 계정은 유지한 채 수면 기록만 지우려면 [설정 &gt; 계정 관리 &gt; 데이터 초기화]를 이용하시면 서버와 기기의 수면 기록이 모두 삭제됩니다.<br>
 ② 앱을 삭제하였거나 앱에 접근할 수 없는 사용자는 아래 링크를 통해 구글 폼으로 삭제 요청하기를 진행하실 수 있습니다.<br>
-👉 <a href="https://forms.gle/QNq6VUBtYY4jELqK7" target="_blank" rel="noopener" style="color: var(--primary); text-decoration: underline;">[솜니웨이브 계정 또는 데이터 삭제 요청 구글 폼 바로가기]</a><br>
-<small style="color: var(--muted); display: block; margin-top: 6px;">※ 버튼이 열리지 않을 경우 contact@somniwave-official.com로 메일을 보내주시면 동일하게 처리됩니다.</small><br>
+👉 <a href="https://forms.gle/QNq6VUBtYY4jELqK7" target="_blank" rel="noopener" style="text-decoration: underline;">[솜니웨이브 계정 또는 데이터 삭제 요청 구글 폼 바로가기]</a><br>
+<small style="display: block; margin-top: 6px;">※ 링크가 열리지 않을 경우 contact@somniwave-official.com로 메일을 보내주시면 동일하게 처리됩니다.</small><br>
 ③ 삭제 및 보관 데이터 명확화:<br>
-- 삭제되는 데이터: 계정 탈퇴 시 소셜 고유 식별자(UID), 이메일 주소, 닉네임, 모든 클라우드 수면 기록, AI 수면 리포트 및 통계 데이터는 지체 없이 영구 파기됩니다.<br>
-- 추가 보관 데이터: 다만, 전자상거래 등에서의 소비자보호에 관한 법률 등 관련 법령에 따라 대금결제 및 재화 공급에 관한 기록(구독 결제 내역)은 5년간 안전하게 분리 보관된 후 법정 기한 도래 시 파기됩니다.</p>
+- 삭제되는 데이터: 계정 탈퇴 시 소셜 계정 고유 식별자, 이메일 주소, 닉네임, 서버에 백업된 모든 수면 기록 및 리포트 데이터는 지체 없이 영구 파기됩니다.<br>
+- 추가 보관 데이터: 다만, 전자상거래 등에서의 소비자보호에 관한 법률 등 관련 법령에 따라 대금결제 및 재화 공급에 관한 기록(구독 결제 내역)은 5년간 안전하게 분리 보관된 후 법정 기한 도래 시 파기됩니다.<br>
+- 기기 내부 데이터: 기기에 저장된 수면 기록과 설정은 로그아웃·탈퇴 시 함께 삭제되며, 앱을 삭제해도 지워집니다.</p>
 
-<h2 id="p9">제9조 (이용자의 권리와 행사 방법)</h2>
-<p>이용자는 언제든지 자신의 개인정보를 열람, 정정, 삭제 또는 처리정지를 요구할 수 있으며, 앱 내 메뉴 또는 고객센터 이메일을 통해 행사할 수 있습니다.</p>
+<h2 id="p10">제10조 (이용자의 권리와 행사 방법)</h2>
+<p>이용자는 언제든지 자신의 개인정보를 열람, 정정, 삭제 또는 처리정지를 요구할 수 있으며, 앱 내 메뉴 또는 고객센터 이메일을 통해 행사할 수 있습니다. 회사는 요구를 받은 날부터 10일 이내에 조치하고 그 결과를 알립니다.</p>
 
-<h2 id="p10">제10조 (안전성 확보 조치)</h2>
-<p>회사는 개인정보 보호를 위해 HTTPS/TLS 암호화 전송, 비밀번호 미저장(OAuth 기반), 접근 권한 최소화 등 기술적·관리적 안전조치를 취하고 있습니다.</p>
+<h2 id="p11">제11조 (안전성 확보 조치)</h2>
+<p>회사는 개인정보 보호를 위해 HTTPS/TLS 암호화 전송, 기기 내 로그인 정보 암호화 저장, 비밀번호 미저장(소셜 로그인 기반), 서버 접근 권한 최소화 등 기술적·관리적 안전조치를 취하고 있습니다.</p>
 
-<h2 id="p11">제11조 (개인정보 보호책임자)</h2>
+<h2 id="p12">제12조 (개인정보 보호책임자)</h2>
 <p>개인정보 보호책임자: 김민수 (대표)<br>
 공식 이메일: contact@somniwave-official.com<br>
 고객센터 연락처: 010-2611-3293</p>
+<p>기타 개인정보 침해에 대한 신고나 상담은 개인정보침해신고센터(privacy.kisa.or.kr, 국번없이 118), 개인정보분쟁조정위원회(www.kopico.go.kr, 1833-6972)에 문의하실 수 있습니다.</p>
 
 <div class="footer-company">
     <p style="margin: 0;">
         상호명: 솜니웨이브 | 대표자: 김민수 | 사업자등록번호: 194-03-03720<br>
-        통신판매업 신고: 신고 진행 중 (발급 후 즉시 기재 예정)<br>
-        사업장 주소: 부산광역시 동래구 명장로 149, 3층 0274호(안락동)<br>
+        통신판매업 신고: 제 2026-부산동래-0722 호<br>
+        사업장 주소: 부산광역시 동래구 명장로 149, 3층 U274호(안락동)<br>
         대표전화(사업자 연락처): 010-2611-3293 (※ 고객 상담은 카카오톡 및 이메일로만 진행)<br>
         공식 이메일: contact@somniwave-official.com
     </p>
