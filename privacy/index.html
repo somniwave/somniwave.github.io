@@ -6,22 +6,22 @@
     <title>개인정보처리방침 — 솜니웨이브 (SomniWave)</title>
     <link rel="canonical" href="https://somniwave-official.com/privacy/">
     <style>
-        /* 브랜드 포인트 색은 앱 SleepTheme.primary / secondary 만 쓴다. 나머지는 앱 다크 테마 중립색. */
         :root {
             --primary: #9D96FF;
             --secondary: #FFEAA7;
             --bg: #0B0C1E;
             --surface: #181A3A;
-            --text: #F5F4FF;
+            --text: #FFFFFF;
             --muted: #B4B0D9;
             --border: #4A4870;
         }
-        * { box-sizing: border-box; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         html { -webkit-text-size-adjust: 100%; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
-            font-size: clamp(0.94rem, 2.4vw, 1rem);
-            line-height: 1.8;
+            font-size: 14px;
+            line-height: 20px;
+            font-weight: 400;
             color: var(--muted);
             max-width: 920px;
             margin: 0 auto;
@@ -30,34 +30,34 @@
             overflow-wrap: anywhere;
             background: var(--bg);
         }
-        header { margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-        .back-link { color: var(--primary); text-decoration: none; font-weight: 500; font-size: 0.95rem; white-space: nowrap; }
+        header { margin-bottom: 32px; border-bottom: 1px solid var(--border); padding-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .back-link { color: var(--primary); text-decoration: none; font-weight: 400; font-size: 14px; line-height: 20px; white-space: nowrap; }
         .back-link:hover { text-decoration: underline; }
-        h1 { font-size: clamp(1.5rem, 5vw, 1.8rem); color: var(--text); margin: 0 0 10px; }
-        h2 { margin-top: 44px; border-bottom: 1px solid var(--border); padding-bottom: 8px; font-size: clamp(1.1rem, 3.4vw, 1.25rem); color: var(--primary); font-weight: 600; scroll-margin-top: 16px; }
-        .meta { color: var(--muted); font-size: 0.95rem; margin: 0; }
-        nav.toc { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin: 24px 0 40px; font-size: 0.92em; }
-        nav.toc a { color: var(--primary); text-decoration: none; margin-right: 14px; display: inline-block; line-height: 1.9; }
+        h1 { font-size: 36px; line-height: 44px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+        h2 { margin-top: 36px; border-bottom: 1px solid var(--border); padding-bottom: 8px; font-size: 22px; line-height: 28px; font-weight: 600; color: var(--primary); scroll-margin-top: 16px; }
+        .meta { color: var(--muted); font-size: 12px; line-height: 16px; font-weight: 400; margin: 0; }
+        nav.toc { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin: 24px 0 32px; font-size: 12px; line-height: 16px; }
+        nav.toc a { color: var(--primary); text-decoration: none; margin-right: 12px; display: inline-block; line-height: 20px; }
         nav.toc a:hover { text-decoration: underline; }
         a { color: var(--primary); }
-        ol, ul { padding-left: 1.5em; }
-        li { margin: 6px 0; color: var(--muted); }
-        p { margin: 12px 0; color: var(--muted); }
-        strong { color: var(--text); }
-        small { color: var(--muted); }
-        .notice { background: color-mix(in srgb, var(--secondary) 10%, transparent); border-left: 3px solid var(--secondary); border-radius: 8px; padding: 12px 16px; }
+        ol, ul { padding-left: 1.5em; margin: 8px 0; }
+        li { margin: 6px 0; color: var(--muted); font-size: 14px; line-height: 20px; }
+        p { margin: 10px 0; color: var(--muted); font-size: 14px; line-height: 20px; }
+        strong { color: var(--text); font-weight: 600; }
+        small { color: var(--muted); font-size: 12px; line-height: 16px; }
+        .notice { background: color-mix(in srgb, var(--secondary) 10%, transparent); border-left: 3px solid var(--secondary); border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
         .notice strong { color: var(--secondary); }
 
-        .table-wrap { overflow-x: auto; margin: 18px 0; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.92em; }
-        th, td { border: 1px solid var(--border); padding: 12px; text-align: left; vertical-align: top; color: var(--muted); }
+        .table-wrap { overflow-x: auto; margin: 16px 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+        th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; color: var(--muted); }
         th { background-color: var(--surface); color: var(--text); font-weight: 600; white-space: nowrap; }
         td:first-child { color: var(--text); font-weight: 600; min-width: 8.5em; }
-        .tag { display: inline-block; white-space: nowrap; font-size: 0.78em; font-weight: 700; padding: 1px 8px; border-radius: 999px; margin-top: 4px; }
+        .tag { display: inline-block; white-space: nowrap; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; margin-top: 4px; }
         .tag-server { color: var(--primary); border: 1px solid var(--primary); }
         .tag-device { color: var(--secondary); border: 1px solid var(--secondary); }
 
-        .footer-company { margin-top: 60px; border-top: 1px solid var(--border); padding-top: 24px; font-size: 0.88rem; color: var(--muted); line-height: 1.8; }
+        .footer-company { margin-top: 48px; border-top: 1px solid var(--border); padding-top: 20px; font-size: 12px; line-height: 16px; color: var(--muted); }
 
         @media (max-width: 640px) {
             header { flex-direction: column; align-items: flex-start; }
@@ -65,7 +65,7 @@
             thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
             tr { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; padding: 4px 0; background: var(--surface); }
             td { border: none; padding: 6px 14px; min-width: 0 !important; }
-            td::before { content: attr(data-label); display: block; font-size: 0.8em; color: var(--primary); font-weight: 600; }
+            td::before { content: attr(data-label); display: block; font-size: 12px; color: var(--primary); font-weight: 600; }
         }
     </style>
 </head>
@@ -74,7 +74,7 @@
 <header>
     <div>
         <h1>개인정보처리방침</h1>
-        <p class="meta">서비스명: 솜니웨이브 · 시행일자: 2026년 12월 1일</p>
+        <p class="meta">서비스명: 솜니웨이브 · 시행일자: 2026년 12월 2일</p>
     </div>
     <a href="../index.html" class="back-link">← 홈으로 이동하기</a>
 </header>
@@ -251,7 +251,7 @@
 </div>
 <p>② 국외 이전 거부 방법 및 제한 안내: 이용자는 앱 내 회원 탈퇴(계정 또는 데이터 삭제) 또는 고객센터 이메일을 통해 개인정보의 국외 이전을 거부할 수 있습니다. 다만, 국외 이전을 거부하시는 경우 유료 구독 이용 등 서비스의 정상적인 이용이 제한될 수 있습니다.</p>
 
-<h2 id="p9" style="scroll-margin-top: 40px;">제9조 (계정 또는 데이터 삭제 요청)</h2>
+<h2 id="p9">제9조 (계정 또는 데이터 삭제 요청)</h2>
 <p id="account-deletion">① 이용자는 앱 내 [설정 &gt; 계정 관리 &gt; 회원 탈퇴] 경로를 통해 언제든지 즉시 계정과 데이터를 삭제할 수 있습니다. 계정은 유지한 채 수면 기록만 지우려면 [설정 &gt; 계정 관리 &gt; 데이터 초기화]를 이용하시면 서버와 기기의 수면 기록이 모두 삭제됩니다.<br>
 ② 앱을 삭제하였거나 앱에 접근할 수 없는 사용자는 아래 링크를 통해 구글 폼으로 삭제 요청하기를 진행하실 수 있습니다.<br>
 👉 <a href="https://forms.gle/QNq6VUBtYY4jELqK7" target="_blank" rel="noopener" style="text-decoration: underline;">[솜니웨이브 계정 또는 데이터 삭제 요청 구글 폼 바로가기]</a><br>
@@ -274,7 +274,7 @@
 <p>기타 개인정보 침해에 대한 신고나 상담은 개인정보침해신고센터(privacy.kisa.or.kr, 국번없이 118), 개인정보분쟁조정위원회(www.kopico.go.kr, 1833-6972)에 문의하실 수 있습니다.</p>
 
 <div class="footer-company">
-    <p style="margin: 0;">
+    <p>
         상호명: 솜니웨이브 | 대표자: 김민수 | 사업자등록번호: 194-03-03720<br>
         통신판매업 신고: 제 2026-부산동래-0722 호<br>
         사업장 주소: 부산광역시 동래구 명장로 149, 3층 U274호(안락동)<br>
