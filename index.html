@@ -9,16 +9,24 @@
        UI: background / surface / primary 3색, 글자: TextPrimary / TextSecondary / TextTertiary 3색.
        글자 크기: display / title / body / caption 4단계. */
     :root {
-      --bg: #0B0C1E;          /* SleepTheme.background */
-      --surface: #181A3A;     /* SleepTheme.surface */
-      --primary: #9D96FF;     /* SleepTheme.primary */
-      --secondary: #FFEAA7;   /* SleepTheme.secondary */
-      --error: #FF7B7B;       /* SleepTheme.warning */
-      --on-primary: #0B0C1E;  /* primary 채움 위 글자(= background) */
+      /* 앱 SleepTheme 문라이트 앰버(12-08)와 같은 값. */
+      --bg: #111013;                  /* background */
+      --surface: #1B1A1F;             /* surface */
+      --surface-dim: #0B0A0C;         /* surfaceDim */
+      --primary: #F5B041;             /* primary */
+      --on-primary: #14110C;          /* primary 채움 위 글자 */
+      --primary-container: #3B2C14;   /* 은은한 강조 배경 */
+      --on-primary-container: #FDE0A6;
+      --secondary: #6EE7B7;           /* secondary */
+      --on-secondary: #0C1713;
+      --error: #FF7B7B;               /* warning */
+      --scrim: rgba(0, 0, 0, 0.75);
 
-      --text-primary: #F0EDF8;
-      --text-secondary: #C8C2D6;
-      --text-tertiary: #A39DB5;
+      --text-primary: #F2EFE9;
+      --text-secondary: #ABA59B;
+      --text-tertiary: #8B857B;
+      --text-disabled: #524E48;
+
 
       --fs-display: clamp(26px, 5vw, 36px);
       --lh-display: 1.3;
