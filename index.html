@@ -9,23 +9,23 @@
        UI: background / surface / primary 3색, 글자: TextPrimary / TextSecondary / TextTertiary 3색.
        글자 크기: display / title / body / caption 4단계. */
     :root {
-      /* 앱 SleepTheme 문라이트 앰버(12-08)와 같은 값. */
-      --bg: #111013;                  /* background */
-      --surface: #1B1A1F;             /* surface */
-      --surface-dim: #0B0A0C;         /* surfaceDim */
-      --primary: #F5B041;             /* primary */
-      --on-primary: #14110C;          /* primary 채움 위 글자 */
-      --primary-container: #3B2C14;   /* 은은한 강조 배경 */
-      --on-primary-container: #FDE0A6;
-      --secondary: #6EE7B7;           /* secondary */
-      --on-secondary: #0C1713;
-      --error: #FF7B7B;               /* warning */
+      /* 앱 SleepTheme 페리윙클 문웨이브(12-09)와 같은 값. */
+      --bg: #0D0F1A;                  /* background */
+      --surface: #16192B;             /* surface */
+      --surface-dim: #080910;         /* surfaceDim */
+      --primary: #A5B4FC;             /* primary */
+      --on-primary: #0F132E;          /* primary 채움 위 글자 */
+      --primary-container: #232952;   /* 은은한 강조 배경 */
+      --on-primary-container: #E0E7FF;
+      --secondary: #F7E39C;           /* secondary */
+      --on-secondary: #1A1608;
+      --error: #FBBF24;               /* warning */
       --scrim: rgba(0, 0, 0, 0.75);
 
-      --text-primary: #F2EFE9;
-      --text-secondary: #ABA59B;
-      --text-tertiary: #8B857B;
-      --text-disabled: #524E48;
+      --text-primary: #F3F4F8;
+      --text-secondary: #B8BDD0;
+      --text-tertiary: #9EA4BC;
+      --text-disabled: #4E536B;
 
 
       --fs-display: clamp(26px, 5vw, 36px);
@@ -104,20 +104,47 @@
     .disclaimer { max-width: 860px; margin: 24px auto 0; }
     .disclaimer strong { display: block; font-weight: 700; margin-bottom: 4px; }
 
-    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; max-width: 780px; margin: 0 auto; }
+    /* 요금제: 얼리버드 안내 → 공통 혜택 카드 1개 → 월간·연간 플랜 카드(항상 가로 2열) */
+    .pricing-wrap { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: 700; }
+    .badge-secondary { background: var(--secondary); color: var(--on-secondary); }
+    .badge-primary { background: var(--primary-container); color: var(--on-primary-container); }
+    .earlybird { border: 1px solid var(--secondary); }
+    .earlybird .badge { margin-bottom: 10px; }
+    .earlybird h3 { margin-bottom: 6px; }
+    .earlybird p + p { margin-top: 8px; }
+    .earlybird strong { color: var(--secondary); }
+    .common-card h3 { margin-bottom: 12px; }
+    .price-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+    .price-list li { display: flex; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--bg); }
+    .price-list li::before { content: "✓"; color: var(--primary); font-weight: 700; flex-shrink: 0; }
+    .plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .price-card { display: flex; flex-direction: column; }
-    .price-card h3 { margin-bottom: 8px; }
+    .price-card .plan-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
     .price { margin: 4px 0; }
     .price span { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 400; color: var(--text-secondary); }
-    .sub-price { margin-bottom: 20px; }
-    .price-list { list-style: none; margin-bottom: 28px; flex-grow: 1; }
-    .price-list li { display: flex; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--bg); }
-    .price-list li:last-child { border-bottom: none; }
-    .price-list li::before { content: "✓"; color: var(--primary); font-weight: 700; flex-shrink: 0; }
+    .sub-price { margin-bottom: 20px; flex-grow: 1; }
+    .sub-price p + p { margin-top: 4px; }
+    .strike { text-decoration: line-through; }
+    .price-card .btn { width: 100%; }
     .pricing-note { text-align: center; max-width: 780px; margin: 24px auto 0; }
 
-    .faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-    .faq-item h3 { margin-bottom: 8px; }
+    /* FAQ 아코디언: details/summary 라 스크립트 없이 키보드·스크린리더로도 열고 닫는다. */
+    .faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { padding: 0; }
+    .faq-item summary {
+      list-style: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 18px clamp(18px, 4vw, 24px);
+      font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 700; color: var(--text-primary);
+      border-radius: 20px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "▾"; color: var(--text-tertiary); flex-shrink: 0; transition: transform 0.2s; }
+    .faq-item[open] summary::after { transform: rotate(180deg); }
+    .faq-item summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .faq-answer { padding: 0 clamp(18px, 4vw, 24px) 20px; }
+    .faq-answer p + p { margin-top: 8px; }
 
     footer { border-top: 1px solid var(--surface); padding: 40px 0 60px; color: var(--text-tertiary); font-size: var(--fs-caption); line-height: var(--lh-caption); }
     footer a { text-decoration: underline; }
@@ -132,6 +159,14 @@
       .stats { grid-template-columns: 1fr; }
       .nav-links a:not(.btn) { display: none; }
       .feature-list { grid-template-columns: 1fr; }
+      .price-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .plan-grid { gap: 10px; }
+      .price-card { padding: 18px 14px; }
+      .price-card .price { font-size: 22px; }
+      .price-card .btn { padding: 12px 8px; }
+      .nav-links .btn-small { padding: 6px 12px; font-size: var(--fs-caption); line-height: var(--lh-caption); white-space: nowrap; }
     }
   </style>
 </head>
@@ -157,7 +192,7 @@
         <p class="sub-copy t-body">AI 수면 분석 · 수면 음악 · 맞춤 리포트</p>
         <h1 class="t-display">오늘 밤은 솜니웨이브와 함께<br />더 깊이 잠들어요</h1>
         <div class="stats">
-          <div class="stat-card"><strong class="t-title">AI 분석</strong><span class="t-body">수면 패턴 자동 측정</span></div>
+          <div class="stat-card"><strong class="t-title">AI 분석</strong><span class="t-body">기기 안에서 수면 단계 분석</span></div>
           <div class="stat-card"><strong class="t-title">7일 무료체험</strong><span class="t-body">연간 플랜 첫 구독 시</span></div>
           <div class="stat-card"><strong class="t-title">언제든 해지</strong><span class="t-body">Google Play에서 간편 관리</span></div>
         </div>
@@ -175,27 +210,35 @@
           <ul class="feature-list">
             <li>
               <strong class="t-title">수면 측정·분석</strong>
-              <span class="t-body">휴대폰을 머리맡에 두면 마이크와 움직임 센서로<br />깸·얕은잠·깊은잠·렘 수면을 기기 안에서 분석해요.</span>
+              <span class="t-body">휴대폰을 베개 옆 매트리스 위에 두면 마이크·움직임·밝기 센서와<br />사람이 듣기 어려운 고주파 반사음으로 깸·얕은잠·깊은잠·렘 수면을 기기 안에서 분석해요.</span>
             </li>
             <li>
-              <strong class="t-title">매일 수면 리포트</strong>
-              <span class="t-body">수면 점수, 단계별 시간, 밤사이 소음을<br />아침마다 한눈에 확인해요.</span>
+              <strong class="t-title">녹음 없는 측정</strong>
+              <span class="t-body">소리는 기기 안에서 실시간으로 크기와 호흡만 계산하고,<br />녹음 파일을 만들거나 서버로 보내지 않아요.</span>
             </li>
             <li>
-              <strong class="t-title">주간·월간 수면 추이</strong>
-              <span class="t-body">최근 일주일과 한 달의 수면 점수 흐름을<br />그래프로 볼 수 있어요.</span>
+              <strong class="t-title">매일 리포트·주간·월간 추이</strong>
+              <span class="t-body">수면 점수, 단계별 시간, 밤사이 소음을 아침마다 확인하고<br />최근 일주일과 한 달의 점수 흐름을 그래프로 볼 수 있어요.</span>
             </li>
             <li>
-              <strong class="t-title">무료 수면 음원</strong>
-              <span class="t-body">빗소리, 파도 등 잠들기 좋은 음원 8곡을<br />구독 없이 들을 수 있어요.</span>
+              <strong class="t-title">수면 음원 40곡</strong>
+              <span class="t-body">자연·일상·멜로디 40곡 중 빗소리, 파도 등 8곡은<br />구독 없이 들을 수 있어요.</span>
+            </li>
+            <li>
+              <strong class="t-title">잠들면 알아서 조용히</strong>
+              <span class="t-body">수면 단계에 맞춰 음악 볼륨을 낮추고,<br />깊은 잠에 들면 음악을 자동으로 멈춰요.</span>
+            </li>
+            <li>
+              <strong class="t-title">설문 맞춤 추천</strong>
+              <span class="t-body">처음 시작할 때 세 가지 질문에 답하면<br />내 수면 고민에 맞는 음원을 추천해요.</span>
             </li>
             <li>
               <strong class="t-title">기상 알람·취침 알림</strong>
               <span class="t-body">정한 시간에 깨워 주고,<br />잘 시간이 되면 미리 알려 드려요.</span>
             </li>
             <li>
-              <strong class="t-title">수면 기록 백업</strong>
-              <span class="t-body">소셜 로그인하면 기기를 바꾸거나 다시 설치해도<br />수면 기록을 그대로 복원해요.</span>
+              <strong class="t-title">Google·카카오 로그인</strong>
+              <span class="t-body">로그인하면 수면 기록 요약이 계정에 백업되고,<br />기기를 바꿔도 구독을 이어서 쓸 수 있어요.</span>
             </li>
           </ul>
         </div>
@@ -216,42 +259,54 @@
           <h2 class="t-title">솜니웨이브 프리미엄 요금제</h2>
         </div>
 
-        <div class="pricing-grid">
-          <div class="card price-card">
-            <h3 class="t-title">월간 플랜</h3>
-            <div class="price t-display">7,900원 <span>/ 월 (VAT 포함)</span></div>
-            <div class="sub-price t-body">매달 자동 결제 · 언제든 해지</div>
-            <ul class="price-list t-body">
-              <li>심박·호흡·움직임·밝기로 얕은 잠을 찾아 깨우는 스마트 알람</li>
-              <li>내 수면에 맞춘 음원 추천과 추천 효과 확인</li>
-              <li>새벽에 깨는 이유를 찾는 밤사이 깬 원인 분석</li>
-              <li>내 최근 수면과 비교해 주는 맞춤 수면 개선 조언</li>
-              <li>설문 목표에 맞춰 풀어 주는 주간·월간 수면 변화</li>
-              <li>수면 단계에 맞춰 리듬이 바뀌는 모노럴비트 레이어</li>
-            </ul>
-            <a href="https://play.google.com/store/apps/details?id=com.somniwave.app" target="_blank" rel="noopener" class="btn btn-base">구독 시작하기</a>
+        <div class="pricing-wrap">
+          <div class="card earlybird">
+            <span class="badge badge-secondary">얼리버드 50%</span>
+            <h3 class="t-title">처음 24시간, 연간 플랜 첫해 반값</h3>
+            <p class="t-body">앱을 처음 시작하거나 가입한 때부터 24시간 안에 연간 플랜을 처음 구독하면,<br />7일 무료체험이 끝난 뒤 첫 12개월을 <strong>24,500원</strong>(월 2,042원 꼴)에 이용할 수 있어요.</p>
+            <p class="t-caption">할인은 첫 12개월에만 적용되며 이후에는 정가(연 49,000원)로 자동 갱신됩니다. 24시간이 지나면 혜택이 끝나며, 계정·기기당 1회만 제공됩니다.</p>
           </div>
 
-          <div class="card price-card">
-            <h3 class="t-title">연간 플랜</h3>
-            <div class="price t-display">39,000원 <span>/ 년 (VAT 포함)</span></div>
-            <div class="sub-price t-body">월 3,250원 꼴 · 첫 7일 무료체험(최초 1회)</div>
+          <div class="card common-card">
+            <h3 class="t-title">월간·연간 플랜 공통 혜택</h3>
             <ul class="price-list t-body">
-              <li>심박·호흡·움직임·밝기로 얕은 잠을 찾아 깨우는 스마트 알람</li>
-              <li>내 수면에 맞춘 음원 추천과 추천 효과 확인</li>
-              <li>새벽에 깨는 이유를 찾는 밤사이 깬 원인 분석</li>
-              <li>내 최근 수면과 비교해 주는 맞춤 수면 개선 조언</li>
-              <li>설문 목표에 맞춰 풀어 주는 주간·월간 수면 변화</li>
-              <li>수면 단계에 맞춰 리듬이 바뀌는 모노럴비트 레이어</li>
+              <li>수면 단계·심박·호흡·움직임·밝기를 함께 보고 얕은 잠에 깨우는 스마트 알람</li>
+              <li>새벽에 깨는 이유를 찾는 밤사이 깬 원인 정밀 분석</li>
+              <li>최근 7일 내 수면과 비교하는 맞춤 수면 개선 조언</li>
+              <li>지난주·지난달과 비교하고 설문 목표에 맞춰 풀어 주는 주간·월간 수면 변화</li>
+              <li>내 기록에서 효과가 있었던 음원 추천과 추천 효과 확인</li>
+              <li>프리미엄 수면 음원 32곡 추가 (전체 40곡)</li>
             </ul>
-            <a href="https://play.google.com/store/apps/details?id=com.somniwave.app" target="_blank" rel="noopener" class="btn btn-primary">7일 무료체험 시작하기</a>
+          </div>
+
+          <div class="plan-grid">
+            <div class="card price-card">
+              <div class="plan-head"><h3 class="t-title">월간 플랜</h3></div>
+              <div class="price t-display">8,900원 <span>/ 월</span></div>
+              <div class="sub-price t-body">
+                <p>VAT 포함 · 매달 자동 결제</p>
+                <p>언제든 해지</p>
+              </div>
+              <a href="https://play.google.com/store/apps/details?id=com.somniwave.app" target="_blank" rel="noopener" class="btn btn-base">구독 시작하기</a>
+            </div>
+
+            <div class="card price-card">
+              <div class="plan-head"><h3 class="t-title">연간 플랜</h3><span class="badge badge-primary">추천</span></div>
+              <div class="price t-display">49,000원 <span>/ 년</span></div>
+              <div class="sub-price t-body">
+                <p>VAT 포함 · 월 4,083원 꼴 · 월간 대비 54% 할인</p>
+                <p>첫 7일 무료체험 (최초 1회)</p>
+                <p>얼리버드: 첫해 <span class="strike">49,000원</span> → 24,500원</p>
+              </div>
+              <a href="https://play.google.com/store/apps/details?id=com.somniwave.app" target="_blank" rel="noopener" class="btn btn-primary">7일 무료체험 시작하기</a>
+            </div>
           </div>
         </div>
 
         <p class="pricing-note t-body">
-          가격 및 혜택은 Google Play 결제 화면에서 최종 확인됩니다.<br />
+          가격 및 혜택은 Google Play 결제 화면에서 최종 확인됩니다. 구독은 Google 또는 카카오 계정으로 로그인한 뒤 이용할 수 있습니다.<br />
           7일 무료체험은 연간 플랜에만 제공되며, 체험 기간 안에 해지하지 않으면 연간 플랜 유료 정기결제로 자동 전환됩니다.<br />
-          구독은 Google Play 스토어 계정에서 언제든지 관리 및 해지하실 수 있습니다.
+          결제 후 7일 이내 이용 내역이 없으면 전액 환불을 요청할 수 있으며, 구독은 Google Play 스토어 계정에서 언제든지 관리 및 해지하실 수 있습니다.
         </p>
       </div>
     </section>
@@ -263,18 +318,111 @@
           <h2 class="t-title">자주 묻는 질문</h2>
         </div>
         <div class="faq-list">
-          <div class="card faq-item">
-            <h3 class="t-title">Q. 수면 측정 시 스마트폰을 어디에 두어야 하나요?</h3>
-            <p class="t-body">스마트폰을 머리맡 협탁이나 침대 위(몸에서 30cm~1m 거리)에 마이크와 상단이 위를 향하도록 두고<br />수면 시작 버튼을 누르시면 됩니다.</p>
-          </div>
-          <div class="card faq-item">
-            <h3 class="t-title">Q. 게스트 로그인과 소셜 로그인의 차이가 무엇인가요?</h3>
-            <p class="t-body">게스트 로그인 시 별도의 회원가입 없이 바로 이용 가능하나 데이터가 기기 내부에만 저장됩니다.<br />소셜 로그인 시 수면 기록 백업과 구독 복원이 지원됩니다.</p>
-          </div>
-          <div class="card faq-item">
-            <h3 class="t-title">Q. 정기구독은 어떻게 해지하나요?</h3>
-            <p class="t-body">Google Play 스토어 앱 실행 후 프로필 아이콘 → [결제 및 정기 결제] → [정기 결제]에서<br />솜니웨이브를 선택한 뒤 구독 취소를 진행하실 수 있습니다.</p>
-          </div>
+          <details class="card faq-item">
+            <summary>Q. 수면 측정 시 휴대폰을 어디에 두어야 하나요?</summary>
+            <div class="faq-answer t-body">
+              <p>휴대폰을 베개 옆 매트리스 위에 두고 수면 시작 버튼을 누르세요. 매트리스로 전해지는 작은 움직임과 숨소리를 함께 읽기 때문에 침대 위에 둘 때 가장 정확해요.</p>
+              <p>밤새 측정하므로 충전기에 연결해 두시길 권장해요.</p>
+            </div>
+          </details>
+          <details class="card faq-item">
+            <summary>Q. 잠자는 동안 소리가 녹음되나요?</summary>
+            <div class="faq-answer t-body">
+              <p>아니요. 마이크로 들어오는 소리는 기기 안에서 실시간으로 소리 크기와 호흡 패턴만 계산하는 데 쓰여요. 녹음 파일을 만들지 않고, 서버로 보내지도 않아요.</p>
+            </div>
+          </details>
+          <details class="card faq-item">
+            <summary>Q. 어떤 권한이 필요한가요?</summary>
+            <div class="faq-answer t-body">
+              <p>수면 측정에는 마이크 권한이 꼭 필요해요. 그 밖에 측정 중 표시와 알람·취침 알림을 위한 알림 권한, 정한 시각에 기상 알람을 울리기 위한 정확한 알람 권한을 요청해요.</p>
+              <p>위치, 연락처, 사진, 카메라 권한은 요청하지 않아요.</p>
+            </div>
+          </details>
+          <details class="card faq-item">
+            <summary>Q. 수면 단계는 어떻게 분석하나요?</summary>
+            <div class="faq-answer t-body">
+              <p>마이크, 가속도계·자이로스코프, 조도 센서와 스피커의 고주파 반사음으로 얻은 신호를 휴대폰 안의 AI 모델이 30초 단위로 읽어 깸·얕은잠·깊은잠·렘 4단계로 나눠요. 분석은 모두 기기 안에서 이루어져요.</p>
+              <p>솜니웨이브는 의료기기가 아니며, 분석 결과는 일반적인 웰니스 정보로만 참고해 주세요.</p>
+            </div>
+          </details>
+          <details class="card faq-item">
+            <summary>Q. 이어폰이나 블루투스 스피커를 연결해도 되나요?</summary>
+            <div class="faq-answer t-body">
+              <p>네. 다만 이어폰·블루투스·USB 오디오가 연결되어 있으면 고주파음으로 호흡을 감지하는 기능은 쓰지 않고, 나머지 센서로 측정해요.</p>
+            </div>
+          </details>
+          <details class="card faq-item">
+            <summary>Q. 측정했는데 기록이 남지 않았어요.</summary>
+            <div class="faq-answer t-body">
+              <p>측정 시간이 30분이 지나지 않으면 기록되지 않아요. 30분 이상 측정한 뒤 종료해 주세요.</p>
+            </div>
+          </details>
+          <details class="card faq-item">
+            <summary>Q. 수면 점수는 어떻게 계산하나요?</summary>
+            <div class="faq-answer t-body">
+              <p>잠자리에 누워 있던 시간 중 실제로 잠든 시간의 비율(수면 효율)로 계산해요.</p>
+            </div>
+          </details>
+          <details class="card faq-item">
+            <summary>Q. 스마트 알람은 어떻게 깨워 주나요?</summary>
+            <div class="faq-answer t-body">
+              <p>알람 시각 전 15·30·60분 중 고른 구간 안에서 수면 단계와 심박·호흡·움직임·밝기 변화를 함께 보고, 가장 개운하게 깰 수 있는 순간에 깨워 드려요. 스마트 알람은 프리미엄 기능이에요.</p>
+            </div>
+          </details>
+          <details class="card faq-item">
+            <summary>Q. 로그인 없이 이용하는 것과 소셜 로그인의 차이가 무엇인가요?</summary>
+            <div class="faq-answer t-body">
+              <p>로그인 없이도 수면 측정, 매일 리포트, 무료 음원을 바로 이용할 수 있으며 기록은 기기 안에만 저장돼요.</p>
+              <p>Google 또는 카카오로 로그인하면 수면 기록 요약이 계정에 백업되고, 기기를 바꿔도 구독을 이어서 쓸 수 있어요. 프리미엄 구독은 로그인한 뒤 이용할 수 있어요.</p>
+              <p>로그아웃하면 기기에 저장된 수면 기록은 지워져요.</p>
+            </div>
+          </details>
+          <details class="card faq-item">
+            <summary>Q. 무료와 프리미엄은 무엇이 다른가요?</summary>
+            <div class="faq-answer t-body">
+              <p>수면 측정, 매일 수면 리포트, 주간·월간 점수 추이, 무료 음원 8곡, 설문 맞춤 추천, 기상 알람·취침 알림은 무료예요.</p>
+              <p>프리미엄은 스마트 알람, 밤사이 깬 원인 분석, 맞춤 수면 개선 조언, 주간·월간 수면 변화 풀이, 효과 기반 음원 추천, 프리미엄 음원 32곡을 더해 드려요.</p>
+            </div>
+          </details>
+          <details class="card faq-item">
+            <summary>Q. 얼리버드 혜택은 누가 받을 수 있나요?</summary>
+            <div class="faq-answer t-body">
+              <p>앱을 처음 시작하거나 가입한 때부터 24시간 안에 연간 플랜을 처음 구독하는 분이 대상이에요. 7일 무료체험이 끝난 뒤 첫 12개월은 24,500원, 이후에는 연 49,000원으로 갱신돼요.</p>
+              <p>혜택은 계정·기기당 1회만 제공되며, 남은 시간은 앱의 구독 화면에서 확인할 수 있어요.</p>
+            </div>
+          </details>
+          <details class="card faq-item">
+            <summary>Q. 무료체험 중에 해지하면 요금이 나가나요? 해지는 어떻게 하나요?</summary>
+            <div class="faq-answer t-body">
+              <p>체험 기간 안에 해지하면 요금이 청구되지 않아요. 해지하지 않으면 체험이 끝나는 시점에 연간 플랜 요금이 자동으로 결제돼요.</p>
+              <p>Google Play 스토어 앱의 프로필 → [결제 및 정기 결제] → [정기 결제]에서 솜니웨이브를 선택해 해지할 수 있고, 앱의 [마이페이지 &gt; 프리미엄 구독 해지]에서도 이동할 수 있어요. 앱을 삭제하거나 회원 탈퇴를 해도 구독은 자동으로 해지되지 않아요.</p>
+            </div>
+          </details>
+          <details class="card faq-item">
+            <summary>Q. 환불받을 수 있나요?</summary>
+            <div class="faq-answer t-body">
+              <p>결제 후 7일 이내에 이용 내역이 없으면 전액 환불을 요청할 수 있어요. 환불은 Google Play 환불 정책과 절차에 따라 처리돼요.</p>
+            </div>
+          </details>
+          <details class="card faq-item">
+            <summary>Q. 회원 탈퇴하면 데이터는 어떻게 되나요?</summary>
+            <div class="faq-answer t-body">
+              <p>탈퇴하면 바로 로그아웃되고 기기의 수면 기록이 삭제돼요. 탈퇴 후 7일 동안은 같은 계정으로 다시 가입할 수 없고, 7일부터 30일까지는 같은 계정으로 로그인해 계정을 복구할 수 있어요. 30일이 지나면 계정과 서버에 백업된 수면 기록이 영구 삭제돼요.</p>
+              <p>계정은 그대로 두고 수면 기록만 지우려면 [마이페이지 &gt; 계정 설정 &gt; 데이터 초기화]를 이용해 주세요.</p>
+            </div>
+          </details>
+          <details class="card faq-item">
+            <summary>Q. 어떤 기기에서 사용할 수 있나요?</summary>
+            <div class="faq-answer t-body">
+              <p>Android 12 이상 스마트폰에서 사용할 수 있어요. 현재 iPhone(iOS)은 지원하지 않아요.</p>
+            </div>
+          </details>
+          <details class="card faq-item">
+            <summary>Q. 문의는 어디로 하나요?</summary>
+            <div class="faq-answer t-body">
+              <p>앱의 [마이페이지 &gt; 카카오톡 채널로 이동하기] 또는 공식 이메일 <a class="contact-link" href="mailto:contact@somniwave-official.com">contact@somniwave-official.com</a>로 문의해 주세요. 영업일 기준 24시간 이내에 답변드려요.</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
