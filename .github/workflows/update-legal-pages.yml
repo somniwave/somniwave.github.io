@@ -22,15 +22,24 @@ jobs:
           ref: ${{ github.event.client_payload.ref || 'main' }}
           path: app-source
           sparse-checkout: |
-            shared/src/commonMain/composeResources/files
+            shared
           token: ${{ secrets.APP_REPO_READ_TOKEN || github.token }}
 
       - name: Copy JSON files
         run: |
           mkdir -p data
-          cp app-source/shared/src/commonMain/composeResources/files/terms.json data/terms.json
-          cp app-source/shared/src/commonMain/composeResources/files/privacy.json data/privacy.json
+          TERMS_PATH=$(find app-source -name "terms.json" | head -n 1)
+          PRIVACY_PATH=$(find app-source -name "privacy.json" | head -n 1)
+          if [ -z "$TERMS_PATH" ] || [ -z "$PRIVACY_PATH" ]; then
+            echo "JSON files not found. Existing files under app-source:"
+            find app-source -maxdepth 6
+            exit 1
+          fi
+          echo "Found: $TERMS_PATH, $PRIVACY_PATH"
+          cp "$TERMS_PATH" data/terms.json
+          cp "$PRIVACY_PATH" data/privacy.json
           rm -rf app-source
+
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
