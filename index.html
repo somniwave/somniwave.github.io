@@ -1,14 +1,15 @@
 <!DOCTYPE html>
+
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>솜니웨이브 — AI 수면 분석 &amp; 수면 음악</title>
-  <link rel="icon" type="image/png" href="asset/icon/app_logo.png">
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>솜니웨이브 — AI 수면 분석 &amp; 수면 음악</title>
+<link href="asset/icon/app_logo.png" rel="icon" type="image/png"/>
+<link href="https://googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://gstatic.com" rel="preconnect"/>
+<link href="https://googleapis.com" rel="stylesheet"/>
+<style>
     /* 색은 앱 SleepTheme 과 맞춘다.
        UI: background / surface / primary 3색, 글자: TextPrimary / TextSecondary / TextTertiary 3색.
        글자 크기: display / title / body / caption 4단계. */
@@ -181,289 +182,257 @@
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a href="index.html" class="brand">
-        <img src="asset/icon/app_logo.png" alt="솜니웨이브 로고" width="72" height="32" />
-        <span>솜니웨이브</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#features">핵심 기능</a>
-        <a href="#pricing">요금제</a>
-        <a href="#faq">FAQ</a>
-        <a href="https://play.google.com/store/apps/details?id=com.somniwave.app" target="_blank" rel="noopener" class="btn btn-primary btn-small">Google Play에서 다운로드</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="container">
-        <p class="sub-copy t-body">AI 수면 분석 · 수면 음악 · 맞춤 리포트</p>
-        <h1 class="t-display">오늘 밤은 솜니웨이브와 함께<br />더 깊이 잠들어요</h1>
-        <div class="stats">
-          <div class="stat-card"><strong class="t-title">AI 분석</strong><span class="t-body">기기 안에서 수면 단계 분석</span></div>
-          <div class="stat-card"><strong class="t-title">7일 무료체험</strong><span class="t-body">연간 플랜 첫 구독 시</span></div>
-          <div class="stat-card"><strong class="t-title">언제든 해지</strong><span class="t-body">Google Play에서 간편 관리</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="features">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow t-caption">Core Features</span>
-          <h2 class="t-title">솜니웨이브의 핵심 기능</h2>
-        </div>
-
-        <div class="card feature-card">
-          <ul class="feature-list">
-            <li>
-              <strong class="t-title">수면 측정·분석</strong>
-              <span class="t-body">휴대폰을 베개 옆 매트리스 위에 두면 움직임 등 기기 센서 신호로 깸·얕은잠·깊은잠·렘 수면을 분석해요.<br />마이크는 밤사이 소음과 호흡 관련 신호를 기기 안에서 측정해요.</span>
-            </li>
-            <li>
-              <strong class="t-title">녹음 없는 측정</strong>
-              <span class="t-body">소리는 기기 안에서 실시간으로 크기와 호흡만 계산하고,<br />녹음 파일을 만들거나 서버로 보내지 않아요.</span>
-            </li>
-            <li>
-              <strong class="t-title">매일 리포트·주간·월간 추이</strong>
-              <span class="t-body">수면 점수, 단계별 시간, 밤사이 소음을 아침마다 확인하고<br />최근 일주일과 한 달의 점수 흐름을 그래프로 볼 수 있어요.</span>
-            </li>
-            <li>
-              <strong class="t-title">수면 음원 40곡</strong>
-              <span class="t-body">자연·일상·멜로디 40곡 중 빗소리, 파도 등 8곡은<br />구독 없이 들을 수 있어요.</span>
-            </li>
-            <li>
-              <strong class="t-title">잠들면 알아서 조용히</strong>
-              <span class="t-body">수면 단계에 따라 음악 볼륨을 부드럽게 조절하고,<br />깊은 잠이 일정 시간 유지되면 음악을 자동으로 멈춰요.</span>
-            </li>
-            <li>
-              <strong class="t-title">설문 맞춤 추천</strong>
-              <span class="t-body">처음 시작할 때 세 가지 질문에 답하면<br />내 수면 고민에 맞는 음원을 추천해요.</span>
-            </li>
-            <li>
-              <strong class="t-title">기상 알람·취침 알림</strong>
-              <span class="t-body">정한 시간에 깨워 주고,<br />잘 시간이 되면 미리 알려 드려요.</span>
-            </li>
-            <li>
-              <strong class="t-title">Google·카카오 로그인</strong>
-              <span class="t-body">로그인하면 수면 기록 요약이 계정에 백업되고,<br />기기를 바꿔도 구독을 이어서 쓸 수 있어요.</span>
-            </li>
-          </ul>
-        </div>
-
-        <p class="disclaimer t-caption">
-          <strong>의료기기 면책 조항</strong>
-          솜니웨이브가 제공하는 수면 측정 결과, 수면 분석 및 리포트는 일반적인 웰니스 정보를 제공하기 위한 것이며,<br />
-          질병의 진단·치료·예방 등 의학적 목적의 전문적인 의료 조언을 대신하지 않습니다.<br />
+<header>
+<div class="container nav">
+<a class="brand" href="index.html">
+<img alt="솜니웨이브 로고" height="32" src="asset/icon/app_logo.png" width="72"/>
+<span>솜니웨이브</span>
+</a>
+<nav class="nav-links">
+<a href="#features">핵심 기능</a>
+<a href="#pricing">요금제</a>
+<a href="#faq">FAQ</a>
+<a class="btn btn-primary btn-small" href="https://play.google.com/store/apps/details?id=com.somniwave.app" rel="noopener" target="_blank">Google Play에서 다운로드</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="container">
+<p class="sub-copy t-body">AI 수면 분석 · 수면 음악 · 맞춤 리포트</p>
+<h1 class="t-display">오늘 밤은 솜니웨이브와 함께<br/>더 깊이 잠들어요</h1>
+<div class="stats">
+<div class="stat-card"><strong class="t-title">AI 분석</strong><span class="t-body">기기 안에서 수면 단계 분석</span></div>
+<div class="stat-card"><strong class="t-title">7일 무료체험</strong><span class="t-body">연간 플랜 첫 구독 시</span></div>
+<div class="stat-card"><strong class="t-title">언제든 해지</strong><span class="t-body">Google Play에서 간편 관리</span></div>
+</div>
+</div>
+</section>
+<section id="features">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow t-caption">Core Features</span>
+<h2 class="t-title">솜니웨이브의 핵심 기능</h2>
+</div>
+<div class="card feature-card">
+<ul class="feature-list">
+<li>
+<strong class="t-title">수면 측정·분석</strong>
+<span class="t-body">휴대폰 움직임 센서와 (사용 가능한 경우) 호흡 관련 특징을 기기 안의 수면 단계 분류 모델이 분석해 깸·얕은잠·깊은잠·렘 수면을 추정해요.<br/>마이크는 소음 수준과 호흡 관련 신호를 기기 안에서 계산해요.</span>
+</li>
+<li>
+<strong class="t-title">녹음 없는 측정</strong>
+<span class="t-body">마이크 입력 원음은 파일로 녹음·저장하거나 서버로 전송하지 않아요.<br/>Google·카카오 로그인 회원의 수면 기록 백업에는 계산된 소음 통계·구간별 수치와 해당 세션의 재생 음원 이름이 포함될 수 있지만, 원본 음성은 포함되지 않아요.</span>
+</li>
+<li>
+<strong class="t-title">매일 리포트·주간·월간 추이</strong>
+<span class="t-body">수면 점수, 단계별 시간, 밤사이 소음을 아침마다 확인하고<br/>최근 일주일과 한 달의 점수 흐름을 그래프로 볼 수 있어요.</span>
+</li>
+<li>
+<strong class="t-title">수면 음원 25곡</strong>
+<span class="t-body">자연·일상·멜로디 25곡 중 8곡은 무료로 들을 수 있고, 프리미엄에서는 17곡을 추가로 이용할 수 있어요.</span>
+</li>
+<li>
+<strong class="t-title">수면 단계에 따른 음원 조절</strong>
+<span class="t-body">프리미엄에서는 수면 단계에 따라 재생 중인 음원의 볼륨을 자동 조절해요.<br/>자동 정지 설정을 켜 두면 얕은 잠(N1/N2)이 90초 이어졌을 때 음원을 멈춰요.</span>
+</li>
+<li>
+<strong class="t-title">설문 맞춤 추천</strong>
+<span class="t-body">수면 목표, 수면 고민, 취침 전 행동과 목표 수면·기상 시간을 입력하면 내 답변에 맞는 음원을 추천해요.</span>
+</li>
+<li>
+<strong class="t-title">기상 알람·취침 알림</strong>
+<span class="t-body">정한 시간에 깨워 주고,<br/>잘 시간이 되면 미리 알려 드려요.</span>
+</li>
+<li>
+<strong class="t-title">Google·카카오 로그인</strong>
+<span class="t-body">로그인하면 수면 기록 요약이 계정에 백업되고,<br/>기기를 바꿔도 구독을 이어서 쓸 수 있어요.</span>
+</li>
+</ul>
+</div>
+<p class="disclaimer t-caption">
+<strong>의료기기 면책 조항</strong>
+          솜니웨이브가 제공하는 수면 측정 결과, 수면 분석 및 리포트는 일반적인 웰니스 정보를 제공하기 위한 것이며,<br/>
+          질병의 진단·치료·예방 등 의학적 목적의 전문적인 의료 조언을 대신하지 않습니다.<br/>
           수면 장애나 건강상 이상이 있으신 경우 반드시 전문 의료기관의 진료를 받으시기 바랍니다.
         </p>
-      </div>
-    </section>
-
-    <section id="pricing">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow t-caption">Pricing</span>
-          <h2 class="t-title">솜니웨이브 프리미엄 요금제</h2>
-        </div>
-
-        <div class="pricing-wrap">
-          <div class="card earlybird">
-            <span class="badge badge-secondary">파운더스 특별가</span>
-            <h3 class="t-title">출시 기념 파운더스 혜택 (첫 실행 후 1년 이내)</h3>
-            <p class="t-body">처음 앱을 실행한 기기 또는 새 계정의 파운더스 자격 기간(시작 후 1년) 안에 구독하면 특별 요금제를 선택할 수 있어요.<br />• <strong>연간 플랜</strong>: 7일 무료체험 후 <strong>연 19,000원</strong> (월 약 1,583원 꼴)<br />• <strong>월간 플랜</strong>: <strong>월 3,900원</strong></p>
-            <p class="t-caption">파운더스 자격 여부와 종료 시각은 앱의 구독 화면에서 확인할 수 있어요. 실제 결제 금액과 갱신 주기는 구독 전에 표시되는 Google Play 결제 화면을 기준으로 해요.</p>
-          </div>
-
-          <div class="card common-card">
-            <h3 class="t-title">월간·연간 플랜 공통 혜택</h3>
-            <ul class="price-list t-body">
-              <li>수면 단계와 심박 관련 추정 신호·호흡·움직임·밝기 신호를 함께 살펴 얕은 잠 구간에 깨우는 스마트 알람</li>
-              <li>새벽에 깨는 이유를 찾는 밤사이 깬 원인 정밀 분석</li>
-              <li>최근 7일 내 수면과 비교하는 맞춤 수면 개선 조언</li>
-              <li>지난주·지난달과 비교하고 설문 목표에 맞춰 풀어 주는 주간·월간 수면 변화</li>
-              <li>내 기록에서 효과가 있었던 음원 추천과 추천 효과 확인</li>
-              <li>프리미엄 수면 음원 32곡 추가 (전체 40곡)</li>
-            </ul>
-          </div>
-
-          <div class="plan-grid">
-            <div class="card price-card">
-              <div class="plan-head"><h3 class="t-title">월간 플랜</h3></div>
-              <div class="price t-display">7,900원 <span>/ 월</span></div>
-              <div class="sub-price t-body">
-                <p>VAT 포함 · 매달 자동 결제</p>
-                <p>언제든 해지</p>
-                <p>파운더스 특가: <span class="strike">7,900원</span> → <strong>3,900원</strong></p>
-              </div>
-              <a href="https://play.google.com/store/apps/details?id=com.somniwave.app" target="_blank" rel="noopener" class="btn btn-base">구독 시작하기</a>
-            </div>
-
-            <div class="card price-card">
-              <div class="plan-head"><h3 class="t-title">연간 플랜</h3><span class="badge badge-primary">추천</span></div>
-              <div class="price t-display">39,000원 <span>/ 년</span></div>
-              <div class="sub-price t-body">
-                <p>VAT 포함 · 월 3,250원 꼴 · 월간 대비 59% 할인</p>
-                <p>첫 7일 무료체험 (최초 1회)</p>
-                <p>파운더스 특별가: 연 <strong>19,000원</strong></p>
-              </div>
-              <a href="https://play.google.com/store/apps/details?id=com.somniwave.app" target="_blank" rel="noopener" class="btn btn-primary">7일 무료체험 시작하기</a>
-            </div>
-          </div>
-        </div>
-
-        <p class="pricing-note t-body">
-          가격 및 혜택은 Google Play 결제 화면에서 최종 확인됩니다. 구독은 Google 또는 카카오 계정으로 로그인한 뒤 이용할 수 있습니다.<br />
-          7일 무료체험은 연간 플랜에만 제공되며, 체험 기간 안에 해지하지 않으면 연간 플랜 유료 정기결제로 자동 전환됩니다.<br />
+<p class="disclaimer t-caption"><strong>소음 수치 안내</strong>앱의 dB 표시는 휴대폰 마이크와 기기별 오디오 처리에 기반한 참고용 추정치예요. 교정된 전문 소음계와 같은 정확도를 보장하지 않으며, 기종·마이크 감도·자동 이득 조절 등에 따라 차이가 날 수 있어요. 법적·산업안전·의료 판단용 측정값으로 사용하지 마세요.</p></div>
+</section>
+<section id="pricing">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow t-caption">Pricing</span>
+<h2 class="t-title">솜니웨이브 프리미엄 요금제</h2>
+</div>
+<div class="pricing-wrap">
+<div class="card earlybird">
+<span class="badge badge-secondary">파운더스 특별가</span>
+<h3 class="t-title">출시 기념 파운더스 혜택 (첫 실행 후 1년 이내)</h3>
+<p class="t-body">처음 앱을 실행한 기기 또는 새 계정의 파운더스 자격 기간(시작 후 1년) 안에 구독하면 특별 요금제를 선택할 수 있어요.<br/>• <strong>연간 플랜</strong>: 7일 무료체험 후 <strong>연 19,000원</strong> (월 약 1,583원 꼴)<br/>• <strong>월간 플랜</strong>: <strong>월 3,900원</strong></p>
+<p class="t-caption">파운더스 자격 여부와 종료 시각은 앱의 구독 화면에서 확인할 수 있어요. 실제 결제 금액과 갱신 주기는 구독 전에 표시되는 Google Play 결제 화면을 기준으로 해요.</p>
+</div>
+<div class="card common-card">
+<h3 class="t-title">월간·연간 플랜 공통 혜택</h3>
+<ul class="price-list t-body">
+<li>수면 단계와 심박 관련 추정 신호·호흡·움직임·밝기 신호를 함께 살펴 얕은 잠 구간에 깨우는 스마트 알람</li>
+<li>새벽에 깨는 이유를 찾는 밤사이 깬 원인 정밀 분석</li>
+<li>최근 7일 내 수면과 비교하는 맞춤 수면 개선 조언</li>
+<li>지난주·지난달과 비교하고 설문 목표에 맞춰 풀어 주는 주간·월간 수면 변화</li>
+<li>내 기록에서 효과가 있었던 음원 추천과 추천 효과 확인</li>
+<li>프리미엄 수면 음원 17곡 추가 (전체 25곡)</li>
+</ul>
+</div>
+<div class="plan-grid">
+<div class="card price-card">
+<div class="plan-head"><h3 class="t-title">월간 플랜</h3></div>
+<div class="price t-display">7,900원 <span>/ 월</span></div>
+<div class="sub-price t-body">
+<p>VAT 포함 · 매달 자동 결제</p>
+<p>언제든 해지</p>
+<p>파운더스 특가: <span class="strike">7,900원</span> → <strong>3,900원</strong></p>
+</div>
+<a class="btn btn-base" href="https://play.google.com/store/apps/details?id=com.somniwave.app" rel="noopener" target="_blank">구독 시작하기</a>
+</div>
+<div class="card price-card">
+<div class="plan-head"><h3 class="t-title">연간 플랜</h3><span class="badge badge-primary">추천</span></div>
+<div class="price t-display">39,000원 <span>/ 년</span></div>
+<div class="sub-price t-body">
+<p>VAT 포함 · 월 3,250원 꼴 · 월간 대비 59% 할인</p>
+<p>첫 7일 무료체험 (최초 1회)</p>
+<p>파운더스 특별가: 연 <strong>19,000원</strong></p>
+</div>
+<a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.somniwave.app" rel="noopener" target="_blank">7일 무료체험 시작하기</a>
+</div>
+</div>
+</div>
+<p class="pricing-note t-body">
+          가격 및 혜택은 Google Play 결제 화면에서 최종 확인됩니다. 구독은 Google 또는 카카오 계정으로 로그인한 뒤 이용할 수 있습니다.<br/>
+          7일 무료체험은 연간 플랜에만 제공되며, 체험 기간 안에 해지하지 않으면 연간 플랜 유료 정기결제로 자동 전환됩니다.<br/>
           환불 가능 여부와 절차는 Google Play 환불 정책에 따라 확인해 주세요. 구독은 Google Play 스토어 계정에서 관리 및 해지하실 수 있습니다.
         </p>
-      </div>
-    </section>
-
-    <section id="faq">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow t-caption">FAQ</span>
-          <h2 class="t-title">자주 묻는 질문</h2>
-        </div>
-        <div class="faq-list">
-          <details class="card faq-item">
-            <summary>Q. 수면 측정 시 휴대폰을 어디에 두어야 하나요?</summary>
-            <div class="faq-answer t-body">
-              <p>휴대폰을 베개 옆 매트리스 위에 두고 수면 시작 버튼을 누르세요. 매트리스로 전해지는 작은 움직임과 숨소리를 함께 읽기 때문에 침대 위에 둘 때 가장 정확해요.</p>
-              <p>밤새 측정하므로 충전기에 연결해 두시길 권장해요.</p>
-            </div>
-          </details>
-          <details class="card faq-item">
-            <summary>Q. 잠자는 동안 소리가 녹음되나요?</summary>
-            <div class="faq-answer t-body">
-              <p>아니요. 마이크로 들어오는 소리는 기기 안에서 실시간으로 소리 크기와 호흡 패턴만 계산하는 데 쓰여요. 녹음 파일을 만들지 않고, 서버로 보내지도 않아요.</p>
-            </div>
-          </details>
-          <details class="card faq-item">
-            <summary>Q. 어떤 권한이 필요한가요?</summary>
-            <div class="faq-answer t-body">
-              <p>수면 측정에는 마이크 권한이 꼭 필요해요. 알림 권한은 선택 사항이라 허용하지 않아도 측정을 시작할 수 있어요. 기상 알람을 켤 때는 설정한 시각에 알람이 울리도록 알람 및 리마인더 권한을 요청해요.</p>
-              <p>위치, 연락처, 사진, 카메라 권한은 요청하지 않아요.</p>
-            </div>
-          </details>
-          <details class="card faq-item">
-            <summary>Q. 수면 단계는 어떻게 분석하나요?</summary>
-            <div class="faq-answer t-body">
-              <p>마이크, 가속도계·자이로스코프, 조도 센서와 스피커에서 출력하는 약 15kHz 반송파의 반사 신호를 휴대폰 안의 AI 모델이 30초 단위로 분석해 깸·얕은잠·깊은잠·렘 4단계로 나눠요. 분석은 모두 기기 안에서 이루어져요.</p>
-              <p>솜니웨이브는 의료기기가 아니며, 분석 결과는 일반적인 웰니스 정보로만 참고해 주세요.</p>
-            </div>
-          </details>
-          <details class="card faq-item">
-            <summary>Q. 이어폰이나 블루투스 스피커를 연결해도 되나요?</summary>
-            <div class="faq-answer t-body">
-              <p>네. 다만 이어폰·블루투스·USB 오디오 출력 기기가 연결되어 있으면 15kHz 반사 신호를 이용한 호흡 관련 분석은 사용하지 않고, 나머지 센서 신호로 측정해요.</p>
-            </div>
-          </details>
-          <details class="card faq-item">
-            <summary>Q. 측정했는데 기록이 남지 않았어요.</summary>
-            <div class="faq-answer t-body">
-              <p>측정 시간이 30분이 지나지 않으면 기록되지 않아요. 30분 이상 측정한 뒤 종료해 주세요.</p>
-            </div>
-          </details>
-          <details class="card faq-item">
-            <summary>Q. 수면 점수는 어떻게 계산하나요?</summary>
-            <div class="faq-answer t-body">
-              <p>수면 시간, 깊은 잠 비율, 수면 효율, 깬 횟수, 잠들기까지 걸린 시간 등을 종합해 계산해요. 측정된 호흡수 정보가 있는 경우 점수에 추가로 반영될 수 있어요.</p>
-            </div>
-          </details>
-          <details class="card faq-item">
-            <summary>Q. 스마트 알람은 어떻게 깨워 주나요?</summary>
-            <div class="faq-answer t-body">
-              <p>알람 시각 전 15·30·60분 중 고른 구간 안에서 수면 단계와 심박 관련 추정 신호·호흡·움직임·밝기 신호를 함께 살펴 얕은 잠으로 판단되는 시점에 알람을 앞당겨 울려요. 적절한 시점이 없으면 설정한 시각에 울려요. 스마트 알람은 프리미엄 기능이에요.</p>
-            </div>
-          </details>
-          <details class="card faq-item">
-            <summary>Q. 로그인 없이 이용하는 것과 소셜 로그인의 차이가 무엇인가요?</summary>
-            <div class="faq-answer t-body">
-              <p>로그인 없이도 수면 측정, 매일 리포트, 무료 음원을 바로 이용할 수 있으며 기록은 기기 안에만 저장돼요.</p>
-              <p>Google 또는 카카오로 로그인하면 수면 기록 요약이 계정에 백업되고, 기기를 바꿔도 구독을 이어서 쓸 수 있어요. 프리미엄 구독은 로그인한 뒤 이용할 수 있어요.</p>
-              <p>로그아웃하면 기기에 저장된 수면 기록은 지워져요.</p>
-            </div>
-          </details>
-          <details class="card faq-item">
-            <summary>Q. 무료와 프리미엄은 무엇이 다른가요?</summary>
-            <div class="faq-answer t-body">
-              <p>수면 측정, 매일 수면 리포트, 주간·월간 점수 추이, 무료 음원 8곡, 설문 맞춤 추천, 기상 알람·취침 알림은 무료예요.</p>
-              <p>프리미엄은 스마트 알람, 밤사이 깬 원인 분석, 맞춤 수면 개선 조언, 주간·월간 수면 변화 풀이, 효과 기반 음원 추천, 프리미엄 음원 32곡을 더해 드려요.</p>
-            </div>
-          </details>
-          <details class="card faq-item">
-            <summary>Q. 파운더스(얼리버드) 혜택은 누가 받을 수 있나요?</summary>
-            <div class="faq-answer t-body">
-              <p>처음 앱을 실행한 기기 또는 새 계정에 부여된 파운더스 자격 기간(시작 후 1년) 안에 구독을 시작한 분이 대상이에요. 정확한 자격 여부와 남은 시간은 앱의 구독 화면에서 확인할 수 있어요.</p>
-              <p>• 연간 플랜: 7일 무료체험 후 연 19,000원이에요.<br />• 월간 플랜: 월 3,900원이에요. 자격 기간이 지난 뒤 새로 구독을 시작하면 일반 요금(월 7,900원·연 39,000원)이 적용돼요. 실제 갱신 가격은 Google Play 결제 화면에서 확인할 수 있어요.</p>
-              <p>혜택은 계정·기기당 1회만 제공되며, 남은 시간은 앱의 구독 화면에서 확인할 수 있어요.</p>
-            </div>
-          </details>
-          <details class="card faq-item">
-            <summary>Q. 무료체험 중에 해지하면 요금이 나가나요? 해지는 어떻게 하나요?</summary>
-            <div class="faq-answer t-body">
-              <p>체험 기간 안에 해지하면 요금이 청구되지 않아요. 해지하지 않으면 체험이 끝나는 시점에 연간 플랜 요금이 자동으로 결제돼요.</p>
-              <p>Google Play 스토어 앱의 프로필 → [결제 및 정기 결제] → [정기 결제]에서 솜니웨이브를 선택해 해지할 수 있고, 앱의 [마이페이지 &gt; 프리미엄 구독 해지]에서도 이동할 수 있어요. 앱을 삭제하거나 회원 탈퇴를 해도 구독은 자동으로 해지되지 않아요.</p>
-            </div>
-          </details>
-          <details class="card faq-item">
-            <summary>Q. 환불받을 수 있나요?</summary>
-            <div class="faq-answer t-body">
-              <p>환불 가능 여부와 절차는 Google Play 환불 정책에 따라 확인할 수 있어요.</p>
-            </div>
-          </details>
-          <details class="card faq-item">
-            <summary>Q. 회원 탈퇴하면 데이터는 어떻게 되나요?</summary>
-            <div class="faq-answer t-body">
-              <p>탈퇴하면 바로 로그아웃되고 기기의 수면 기록이 삭제돼요. 탈퇴 후 7일 동안은 같은 계정으로 다시 가입할 수 없고, 7일부터 30일까지는 같은 계정으로 로그인해 계정을 복구할 수 있어요. 30일이 지나면 계정과 서버에 백업된 수면 기록이 영구 삭제돼요. 탈퇴 당시 구독 만료일까지 30일을 초과해 남아 있었다면, 30일 이후 새 계정으로 가입한 뒤 페이월의 [구매 복원]을 직접 실행해 남은 구독 기간을 복원할 수 있어요. 새 계정은 복원을 실행하기 전까지 무료 권한으로 시작해요.</p>
-              <p>계정은 그대로 두고 수면 기록만 지우려면 [마이페이지 &gt; 계정 설정 &gt; 데이터 초기화]를 이용해 주세요.</p>
-            </div>
-          </details>
-          <details class="card faq-item">
-            <summary>Q. 어떤 기기에서 사용할 수 있나요?</summary>
-            <div class="faq-answer t-body">
-              <p>Android 12 이상 스마트폰에서 사용할 수 있어요. 현재 iPhone(iOS)은 지원하지 않아요.</p>
-            </div>
-          </details>
-          <details class="card faq-item">
-            <summary>Q. 문의는 어디로 하나요?</summary>
-            <div class="faq-answer t-body">
-              <p>앱의 [마이페이지 &gt; 카카오톡 채널로 이동하기] 또는 공식 이메일 <a class="contact-link" href="mailto:contact@somniwave-official.com">contact@somniwave-official.com</a>로 문의해 주세요. 영업일 기준 24시간 이내에 답변드려요.</p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer id="support">
-    <div class="container">
-      <div class="footer-links">
-        <a href="terms.html">이용약관</a>
-        <a href="privacy.html">개인정보처리방침</a>
-        <a href="https://forms.gle/QNq6VUBtYY4jELqK7" target="_blank" rel="noopener">계정 또는 데이터 삭제</a>
-      </div>
-
-      <div class="support-info">
-        <p>• 서비스 이용 및 결제 문의는 아래 두 가지 방법으로 접수해 주시면 영업일 기준 24시간 이내에 답변드립니다.</p>
-        <p>&nbsp;&nbsp;- 카카오톡 채널: 솜니웨이브 앱 [마이페이지 &gt; 카카오톡 채널로 이동하기]</p>
-        <p>&nbsp;&nbsp;- 공식 이메일: <a class="contact-link" href="mailto:contact@somniwave-official.com">contact@somniwave-official.com</a></p>
-        <p>• 원활한 상담 기록 관리와 정확한 처리를 위해 유선(전화) 상담은 운영하지 않습니다.</p>
-      </div>
-
-      <div class="biz-info">
-        <p>상호명: 솜니웨이브 | 대표: 김민수 | 사업자등록번호: 194-03-03720</p>
-        <p>통신판매업 신고: 제 2026-부산동래-0722 호</p>
-        <p>사업장 주소: 부산광역시 동래구 명장로 149, 3층 U274호(안락동)</p>
-        <p>연락처: 010-2611-3293 (※ 고객 상담은 카카오 채널 및 이메일로만 진행)</p>
-        <p>공식 이메일: <a href="mailto:contact@somniwave-official.com">contact@somniwave-official.com</a></p>
-        <p class="copyright">© 2026 SomniWave. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
+</div>
+</section>
+<section id="faq">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow t-caption">FAQ</span>
+<h2 class="t-title">자주 묻는 질문</h2>
+</div>
+<div class="faq-list">
+<details class="card faq-item">
+<summary>Q. 수면 측정 시 휴대폰을 어디에 두어야 하나요?</summary>
+<div class="faq-answer t-body"><p>휴대폰을 베개 옆 매트리스 위의 평평한 곳에 두고 수면 시작 버튼을 누르세요. 휴대폰과 침대의 상태, 놓인 위치에 따라 움직임·호흡 관련 신호 품질이 달라질 수 있어요.</p><p>밤새 측정하므로 충전기에 연결하고, 마이크 주변을 가리지 않는 것이 좋아요.</p></div>
+</details>
+<details class="card faq-item">
+<summary>Q. 잠자는 동안 소리가 녹음되나요?</summary>
+<div class="faq-answer t-body"><p>아니요. 마이크 입력은 기기 메모리에서 소리 크기와 호흡 관련 특징을 계산하는 데 사용하며, 원본 음성을 녹음 파일로 만들거나 서버로 보내지 않아요.</p><p>다만 Google 또는 카카오 로그인 회원은 수면 기록을 백업할 때 계산된 평균 소음, 구간별 소음·피크 통계와 해당 세션에서 재생한 음원 이름이 함께 전송될 수 있어요. 원본 음성은 포함되지 않아요.</p></div>
+</details><details class="card faq-item"><summary>Q. 앱에 표시되는 소음 dB는 소음계처럼 정확한가요?</summary><div class="faq-answer t-body"><p>아니요. 휴대폰 마이크의 감도, 오디오 입력 경로, 자동 이득 조절과 기기별 처리 차이의 영향을 받는 참고용 추정치예요. 교정된 전문 소음계와 동등한 정확도를 보장하지 않으며, 법적 분쟁·산업안전·의료 판단에는 사용하지 마세요.</p></div></details>
+<details class="card faq-item">
+<summary>Q. 어떤 권한이 필요한가요?</summary>
+<div class="faq-answer t-body">
+<p>수면 측정에는 마이크 권한이 꼭 필요해요. 알림 권한은 선택 사항이라 허용하지 않아도 측정을 시작할 수 있어요. 기상 알람을 켤 때는 설정한 시각에 알람이 울리도록 알람 및 리마인더 권한을 요청해요.</p>
+<p>위치, 연락처, 사진, 카메라 권한은 요청하지 않아요.</p>
+</div>
+</details>
+<details class="card faq-item">
+<summary>Q. 수면 단계는 어떻게 분석하나요?</summary>
+<div class="faq-answer t-body"><p>기기 안에 포함된 수면 단계 분류 모델이 휴대폰 움직임 센서에서 얻은 30초 단위 특징과, 사용할 수 있는 경우 약 15kHz 반송파의 반사 신호에서 계산한 호흡 주기 특징을 분석해 깸·얕은잠·깊은잠·렘 수면 단계를 추정해요. 조도 및 가속도계 기반 심박 관련 추정 신호는 주로 스마트 알람 판단에 사용돼요.</p><p>기기에서 분석이 이루어지며, 원본 음성·원본 센서 신호를 서버로 보내지 않아요. 솜니웨이브는 의료기기가 아니며 분석 결과는 일반적인 웰니스 정보예요.</p></div>
+</details>
+<details class="card faq-item">
+<summary>Q. 이어폰이나 블루투스 스피커를 연결해도 되나요?</summary>
+<div class="faq-answer t-body">
+<p>네. 다만 이어폰·블루투스·USB 오디오 출력 기기가 연결되어 있으면 15kHz 반사 신호를 이용한 호흡 관련 분석은 사용하지 않고, 나머지 센서 신호로 측정해요.</p>
+</div>
+</details>
+<details class="card faq-item">
+<summary>Q. 측정했는데 기록이 남지 않았어요.</summary>
+<div class="faq-answer t-body"><p>정상적인 수면 리포트를 만들려면 최소 측정 시간이 필요해요. 앱에서 측정이 완료되었다는 안내가 표시되었는지 확인해 주세요. 30분 미만 측정은 일반적으로 수면 기록으로 저장되지 않으며, 마이크 권한이 중간에 해제되면 소음·호흡 관련 지표가 비거나 정확도가 낮아질 수 있어요.</p></div>
+</details>
+<details class="card faq-item">
+<summary>Q. 수면 점수는 어떻게 계산하나요?</summary>
+<div class="faq-answer t-body">
+<p>수면 시간, 깊은 잠 비율, 수면 효율, 깬 횟수, 잠들기까지 걸린 시간 등을 종합해 계산해요. 측정된 호흡수 정보가 있는 경우 점수에 추가로 반영될 수 있어요.</p>
+</div>
+</details>
+<details class="card faq-item">
+<summary>Q. 스마트 알람은 어떻게 깨워 주나요?</summary>
+<div class="faq-answer t-body"><p>알람 시각 전 15·30·60분 중 선택한 구간에서 수면 단계, 가속도계 기반 심박 관련 추정 신호, 호흡 관련 신호, 움직임과 밝기 변화를 종합해 적절한 기상 시점을 판단해요. 적절한 시점이 감지되지 않으면 설정한 알람 시각에 울려요. 스마트 알람은 프리미엄 기능이에요.</p><p>심박 관련 값은 센서 신호에서 추정한 보조 지표이며 의료용 심박 측정값이 아니에요.</p></div>
+</details>
+<details class="card faq-item">
+<summary>Q. 로그인 없이 이용하는 것과 소셜 로그인의 차이가 무엇인가요?</summary>
+<div class="faq-answer t-body">
+<p>로그인 없이도 수면 측정, 매일 리포트, 무료 음원을 바로 이용할 수 있으며 기록은 기기 안에만 저장돼요.</p>
+<p>Google 또는 카카오로 로그인하면 수면 기록 요약이 계정에 백업되고, 기기를 바꿔도 구독을 이어서 쓸 수 있어요. 프리미엄 구독은 로그인한 뒤 이용할 수 있어요.</p>
+<p>로그아웃하면 기기에 저장된 수면 기록은 지워져요.</p>
+</div>
+</details>
+<details class="card faq-item">
+<summary>Q. 무료와 프리미엄은 무엇이 다른가요?</summary>
+<div class="faq-answer t-body"><p>무료는 수면 측정, 매일 수면 리포트, 주간·월간 수면 점수 추이, 무료 음원 8곡, 설문 맞춤 추천, 기상 알람·취침 알림을 제공해요.</p><p>프리미엄은 스마트 알람, 밤사이 깬 원인 분석, 맞춤 수면 개선 조언, 주간·월간 수면 변화 풀이, 효과 기반 음원 추천, 수면 단계별 음량 자동 조절과 프리미엄 음원 17곡을 더해 드려요. 전체 수면 음원은 25곡이에요.</p></div>
+</details>
+<details class="card faq-item">
+<summary>Q. 파운더스(얼리버드) 혜택은 누가 받을 수 있나요?</summary>
+<div class="faq-answer t-body">
+<p>처음 앱을 실행한 기기 또는 새 계정에 부여된 파운더스 자격 기간(시작 후 1년) 안에 구독을 시작한 분이 대상이에요. 정확한 자격 여부와 남은 시간은 앱의 구독 화면에서 확인할 수 있어요.</p>
+<p>• 연간 플랜: 7일 무료체험 후 연 19,000원이에요.<br/>• 월간 플랜: 월 3,900원이에요. 자격 기간이 지난 뒤 새로 구독을 시작하면 일반 요금(월 7,900원·연 39,000원)이 적용돼요. 실제 갱신 가격은 Google Play 결제 화면에서 확인할 수 있어요.</p>
+<p>혜택은 계정·기기당 1회만 제공되며, 남은 시간은 앱의 구독 화면에서 확인할 수 있어요.</p>
+</div>
+</details>
+<details class="card faq-item">
+<summary>Q. 무료체험 중에 해지하면 요금이 나가나요? 해지는 어떻게 하나요?</summary>
+<div class="faq-answer t-body">
+<p>체험 기간 안에 해지하면 요금이 청구되지 않아요. 해지하지 않으면 체험이 끝나는 시점에 연간 플랜 요금이 자동으로 결제돼요.</p>
+<p>Google Play 스토어 앱의 프로필 → [결제 및 정기 결제] → [정기 결제]에서 솜니웨이브를 선택해 해지할 수 있고, 앱의 [마이페이지 &gt; 프리미엄 구독 해지]에서도 이동할 수 있어요. 앱을 삭제하거나 회원 탈퇴를 해도 구독은 자동으로 해지되지 않아요.</p>
+</div>
+</details>
+<details class="card faq-item">
+<summary>Q. 환불받을 수 있나요?</summary>
+<div class="faq-answer t-body">
+<p>환불 가능 여부와 절차는 Google Play 환불 정책에 따라 확인할 수 있어요.</p>
+</div>
+</details>
+<details class="card faq-item">
+<summary>Q. 회원 탈퇴하면 데이터는 어떻게 되나요?</summary>
+<div class="faq-answer t-body"><p>소셜 회원이 앱에서 회원 탈퇴를 요청하면 즉시 로그아웃되고 앱에 저장된 수면 기록과 수면 조언이 삭제돼요. 서버 계정과 백업된 수면 기록은 30일 복구 가능 기간이 지난 뒤 파기 작업을 통해 영구 삭제돼요. 탈퇴 후 처음 7일 동안은 같은 계정으로 다시 가입할 수 없고, 7일부터 30일까지는 로그인해 계정을 복구할 수 있어요.</p><p>회원 탈퇴를 해도 Google Play 정기구독은 자동 해지되지 않아요. Google Play에서 별도로 해지해 주세요. 법령상 보관해야 하는 구독 결제 기록은 최대 5년간 별도 보관될 수 있어요.</p><p>게스트는 서버 계정이 없고 수면 기록은 해당 기기에만 저장돼요. 앱의 [마이페이지 &gt; 계정 설정 &gt; 데이터 초기화]를 이용하거나 Android 설정에서 솜니웨이브 앱 데이터를 삭제해 주세요. 앱을 이미 삭제했다면 앱 내부 데이터는 기기에서 삭제된 상태예요.</p><p><a href="delete-account.html">계정 또는 데이터 삭제 안내</a>에서 외부 요청 방법을 확인할 수 있어요.</p></div>
+</details>
+<details class="card faq-item">
+<summary>Q. 어떤 기기에서 사용할 수 있나요?</summary>
+<div class="faq-answer t-body">
+<p>Android 12 이상 스마트폰에서 사용할 수 있어요. 현재 iPhone(iOS)은 지원하지 않아요.</p>
+</div>
+</details>
+<details class="card faq-item">
+<summary>Q. 문의는 어디로 하나요?</summary>
+<div class="faq-answer t-body">
+<p>앱의 [마이페이지 &gt; 카카오톡 채널로 이동하기] 또는 공식 이메일 <a class="contact-link" href="mailto:contact@somniwave-official.com">contact@somniwave-official.com</a>로 문의해 주세요. 영업일 기준 24시간 이내에 답변드려요.</p>
+</div>
+</details>
+</div>
+</div>
+</section>
+</main>
+<footer id="support">
+<div class="container">
+<div class="footer-links">
+<a href="terms.html">이용약관</a>
+<a href="privacy.html">개인정보처리방침</a>
+<a href="https://docs.google.com/forms/d/1-nRzJ2sOf_4Fpb6npJmBstXkYmJKTmtNQLXV5hme4bY/edit?pli=1" rel="noopener" target="_blank">계정 또는 데이터 삭제</a>
+</div>
+<div class="support-info">
+<p>• 서비스 이용 및 결제 문의는 아래 두 가지 방법으로 접수해 주시면 영업일 기준 24시간 이내에 답변드립니다.</p>
+<p>  - 카카오톡 채널: 솜니웨이브 앱 [마이페이지 &gt; 카카오톡 채널로 이동하기]</p>
+<p>  - 공식 이메일: <a class="contact-link" href="mailto:contact@somniwave-official.com">contact@somniwave-official.com</a></p>
+<p>• 원활한 상담 기록 관리와 정확한 처리를 위해 유선(전화) 상담은 운영하지 않습니다.</p>
+</div>
+<div class="biz-info">
+<p>상호명: 솜니웨이브 | 대표: 김민수 | 사업자등록번호: 194-03-03720</p>
+<p>통신판매업 신고: 제 2026-부산동래-0722 호</p>
+<p>사업장 주소: 부산광역시 동래구 명장로 149, 3층 U274호(안락동)</p>
+<p>연락처: 010-2611-3293 (※ 고객 상담은 카카오 채널 및 이메일로만 진행)</p>
+<p>공식 이메일: <a href="mailto:contact@somniwave-official.com">contact@somniwave-official.com</a></p>
+<p class="copyright">© 2026 SomniWave. All rights reserved.</p>
+</div>
+</div>
+</footer>
 </body>
 </html>
